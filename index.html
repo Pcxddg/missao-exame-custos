@@ -1,0 +1,1011 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<script>
+/* tema: claro, escuro ou automático (segue o sistema) */
+(function(){
+  var K="missao-exame-custos-theme";
+  var pref=null;try{pref=localStorage.getItem(K);}catch(e){}
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  function aplica(){
+    var t=pref||((mq&&mq.matches)?"dark":"light");
+    document.documentElement.setAttribute("data-theme",t);
+    document.documentElement.setAttribute("data-theme-pref",pref||"auto");
+    var lb=document.getElementById("themelbl");
+    if(lb)lb.textContent=(t==="dark")?"Modo claro":"Modo escuro";
+  }
+  aplica();
+  window.__temaAplica=aplica;
+  window.__temaAtual=function(){return document.documentElement.getAttribute("data-theme");};
+  if(mq&&mq.addEventListener)mq.addEventListener("change",function(){if(!pref)aplica();});
+  document.addEventListener("DOMContentLoaded",function(){
+    var b=document.getElementById("themebtn");if(!b)return;
+    var lbl=document.getElementById("themelbl");
+    var pinta=function(){if(lbl)lbl.textContent=(window.__temaAtual()==="dark")?"Modo claro":"Modo escuro";};
+    pinta();
+    b.addEventListener("click",function(){
+      pref=(window.__temaAtual()==="dark")?"light":"dark";
+      try{localStorage.setItem(K,pref);}catch(e){}
+      aplica();pinta();
+    });
+  });
+})();
+</script>
+</head><body>
+<title>Missão Exame Custos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, focused and calm under pressure
+   IDEA the exam's own answer path: the professor's DRE as a staircase where each step is a level and 6, 8 and 10 points are landings
+   PICTURE the staircase of the grade, coloured by mastery, at the top of the trail
+   COLOUR white ground, near-black ink, Horus brick red leading, blue for answers to check, green for correct
+   TYPE Schibsted Grotesk throughout, heavy for titles and figures
+   LAYOUT laptop: title and countdown across the top, staircase full width under it, level cards in a grid; phone: title, staircase, cards stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151513);--ink:light-dark(#1a1a18,#edebe6);--soft:light-dark(#55534c,#b4b1a8);--line:light-dark(#d9d8d2,#3a3934);--tint:light-dark(#f3f2ee,#201f1c);--red:light-dark(#9e2b25,#e0857b);--redt:light-dark(#f6e4e1,#3a201d);--blue:light-dark(#2f5e9e,#8fb0e0);--bluet:light-dark(#e3ebf6,#1d2735);--green:light-dark(#2f6b4f,#7fb89a);--greent:light-dark(#e2efe7,#1b2b22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:18px 0 8px;font-weight:700}
+p{margin:0 0 10px}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end}
+.sub{color:var(--soft);margin-top:6px}
+.clock{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.clock div{text-align:right}
+.clock b{display:block;font-size:clamp(26px,4vw,40px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--red)}
+.clock span{font-size:13px;color:var(--soft)}
+.user{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--tint);font-size:14px}
+.chip b{color:var(--red)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1280px;margin:0 auto;scrollbar-width:none}
+nav a{flex:0 0 auto;white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:500;font-size:15px}
+nav a.on{background:var(--ink);color:var(--bg)}
+.stairs{display:flex;align-items:flex-end;gap:clamp(3px,.8vw,8px);height:250px;margin-top:22px;position:relative}
+.step{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;cursor:pointer;border:0;background:none;padding:0;color:inherit}
+.step .blk{border-radius:6px 6px 0 0;border:1.5px solid var(--red);background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:800;font-size:clamp(14px,2vw,20px);color:var(--red);position:relative;transition:transform .15s}
+.step:hover .blk{transform:translateY(-3px)}
+.step.part .blk{background:var(--redt)}
+.step.done .blk{background:var(--red);color:var(--bg)}
+.step .flag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:2px 7px;border-radius:5px}
+.step .nm{font-size:12.5px;line-height:1.2;color:var(--soft);text-align:center;padding-top:6px;min-height:32px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--red);border-radius:3px;vertical-align:-2px;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.card.tint{background:var(--tint);border-color:transparent}
+.card .n{font-weight:800;font-size:28px;line-height:1;color:var(--red)}
+.card h4{margin:0;font-size:17px}
+.card p{color:var(--soft);font-size:15px;margin:0}
+.dots{display:flex;gap:5px;align-items:center;font-size:13px;color:var(--soft)}
+.dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--green)}
+.dots i.on{background:var(--green)}
+.btn{border:0;border-radius:9px;padding:11px 18px;background:var(--ink);color:var(--bg);font-weight:700;min-height:44px}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 12px;min-height:36px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:4px;flex-wrap:wrap;background:var(--tint);padding:4px;border-radius:10px;margin:14px 0}
+.seg button{border:0;background:transparent;padding:9px 14px;border-radius:7px;color:var(--ink);font-weight:500}
+.seg button.on{background:var(--bg);box-shadow:0 1px 3px rgb(0 0 0/.15);font-weight:700}
+.theory{max-width:760px}
+.theory table,.tbl{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+.theory td,.theory th,.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.simple{border-left:0;background:var(--bluet);border-radius:10px;padding:12px 14px;margin:10px 0}
+.trap{background:var(--redt);border-radius:10px;padding:12px 14px;margin:10px 0}
+.formula{font-weight:700;font-size:18px;padding:10px 0}
+.q{border:1px solid var(--line);border-radius:14px;padding:18px;max-width:820px}
+.q .lbl{font-size:14px;color:var(--soft);margin-bottom:6px}
+.ans{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.ans input,.fld input{font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:180px}
+.ans input:focus,.fld input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:10px 14px;min-height:44px}
+.opts button.ok{border-color:var(--green);background:var(--greent)}
+.opts button.bad{border-color:var(--red);background:var(--redt)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:500}
+.fb.ok{background:var(--greent);color:var(--green)}
+.fb.bad{background:var(--redt);color:var(--red)}
+.steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 40px;position:relative;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps .f{font-weight:700;font-size:17px}
+.kbd{display:inline-block;font-family:"Courier New",monospace;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-top:4px}
+.steps input{font:inherit;font-weight:700;width:130px;padding:4px 8px;border:1.5px solid var(--blue);border-radius:7px;background:var(--bg);color:var(--ink)}
+.mini{font-size:14px;color:var(--soft)}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0}
+.stats div{background:var(--tint);border-radius:10px;padding:12px}
+.stats span{font-size:14px;color:var(--soft)}
+.flash{min-height:230px;display:grid;place-items:center;text-align:center;font-size:clamp(20px,3vw,26px);font-weight:700;padding:28px;border-radius:16px;background:var(--tint);max-width:720px;margin:14px auto}
+.flash small{display:block;font-size:16px;font-weight:400;color:var(--soft);margin-top:10px}
+.boxes{display:flex;gap:6px;max-width:720px;margin:0 auto}
+.boxes div{flex:1;text-align:center;font-size:13px;color:var(--soft)}
+.boxes b{display:block;font-size:22px;color:var(--ink)}
+.prova{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.enun{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px}
+.enun ol,.enun ul{padding-left:20px;margin:6px 0 10px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}
+.fichas table{border-collapse:collapse;font-size:14px;width:100%}
+.fichas td,.fichas th{border:1px solid var(--line);padding:3px 6px;text-align:left}
+.fichas td:nth-child(3){text-align:right}
+.form{position:sticky;top:60px}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 150px 26px;gap:8px;align-items:center;padding:4px 0}
+.fld label{font-size:15px}
+.fld input{width:100%;font-size:16px;padding:7px 9px}
+.fld .m{font-weight:800}
+.fld .m.ok{color:var(--green)}.fld .m.bad{color:var(--red)}
+.fset{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.fset h4{margin:4px 0;font-size:15px}
+.nota{font-size:56px;font-weight:800;line-height:1;color:var(--red)}
+.err{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.tech .card h4{font-size:18px}
+.tech .zh{color:var(--red);font-weight:700}
+.plan{display:grid;gap:0;max-width:860px}
+.plan div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.plan b{font-size:17px}
+.start{max-width:560px;border:1.5px solid var(--red);border-radius:14px;padding:18px;margin-top:16px}
+.start input{font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:min(100%,260px)}
+@media(max-width:760px){.prova{grid-template-columns:minmax(0,1fr)}.form{position:static}.top{grid-template-columns:minmax(0,1fr)}.clock{justify-content:flex-start}.clock div{text-align:left}.step .nm{display:none}.stairs{height:200px}.plan div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){.fld{grid-template-columns:minmax(0,1fr) 120px 22px}.tbl{font-size:13px}.tbl td,.tbl th{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.step .blk{transition:none}}
+.themebtn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:600 14px/1 "Schibsted Grotesk",Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.14);cursor:pointer;transition:transform .12s ease,background .15s ease,color .15s ease}
+.themebtn:hover{transform:translateY(-1px)}
+.themebtn:active{transform:translateY(0)}
+.themebtn svg{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.themebtn .ico-sun{display:none}
+:root[data-theme=dark] .themebtn .ico-sun{display:block}
+:root[data-theme=dark] .themebtn .ico-moon{display:none}
+@media(max-width:600px){.themebtn{height:40px;padding:0 12px;font-size:13px}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Missão Exame</h1><p class="sub">Análise de Custos II · Prof. Jones Rogerio Frozza · segunda, 30/11, às 19h, na sala · apostila até o fim do capítulo 3</p></div>
+    <div class="clock" id="clock"></div>
+  </div>
+  <div class="user" id="userbar"></div>
+</div></header>
+<button class="themebtn" id="themebtn" type="button" aria-label="Alternar modo claro e escuro" title="Alternar modo claro e escuro">
+  <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+  <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+  <span id="themelbl">Modo escuro</span>
+</button>
+<nav><div class="in" id="nav"></div></nav>
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<script>
+{
+// ---------------------------------------------------------------- utilidades
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const r2=v=>Math.round((v+(v>=0?1e-9:-1e-9))*100)/100;
+const r4=v=>Math.round(v*10000)/10000;
+const fmt=(v,d=2)=>(v<-1e-9?"−":"")+Math.abs(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fi=v=>Math.round(v).toLocaleString("pt-BR");
+const key=v=>String(+(+v).toFixed(6));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function parseNum(s){
+  s=String(s).replace(/R\$|%|\s/g,"").replace("−","-");
+  if(!s)return NaN;
+  if(s.includes(",")&&s.includes("."))s=s.replace(/\./g,"").replace(",",".");
+  else if(s.includes(","))s=s.replace(",",".");
+  else if((s.match(/\./g)||[]).length>1)s=s.replace(/\./g,"");
+  else if(/^-?\d{1,3}\.\d{3}$/.test(s))s=s.replace(".","");
+  return parseFloat(s);
+}
+const step=(t,a,v,d=2,k="")=>({t,a,v,d,k});
+
+// ---------------------------------------------------------------- geradores de exercícios
+function mkMP(i){const c=R(50,258)*5/100;const qty=pick([200,250,300,400,500,600,750,800,1000,1200,1500,2000]);return{c,qty,un:i===0?"kg":"unidades",valor:r2(c*qty)};}
+const CLASSES=["Custo variável","Custo fixo direto","Custo fixo indireto","Despesa variável de venda (DVV)","Despesa operacional"];
+const ITENS=[["Matéria-prima usada no produto",0],["Embalagem que vai em cada produto",0],["Mão de obra da produção com encargos",1],["Manutenção das máquinas",1],["Depreciação das máquinas",1],["Energia elétrica da fábrica",2],["Mão de obra indireta, como o supervisor da fábrica",2],["Outros custos gerais da fábrica",2],["Tributos sobre as vendas",3],["Frete sobre vendas",3],["Comissão dos vendedores",3],["Salário do pessoal do escritório",4],["Honorários do contador",4],["Aluguel do escritório administrativo",4],["Propaganda da empresa",4]];
+const CONC=[
+ ["O que é custo?",["Gasto da fábrica, para produzir","Gasto para vender e administrar","Gasto guardado em estoque","Qualquer saída de dinheiro"],0,"Custo é o gasto ligado à produção, dentro da fábrica."],
+ ["O que é despesa?",["Gasto para vender e administrar, fora da fábrica","Gasto com matéria-prima","Compra de máquina","Gasto que vira estoque"],0,"Despesa é o gasto consumido para vender e administrar."],
+ ["O que é investimento?",["Gasto que fica guardado até ser usado, como estoque ou máquina","Gasto com salário","Imposto sobre a venda","Prejuízo do mês"],0,"Investimento é o gasto ativado: fica no ativo até ser consumido."],
+ ["Um custo variável...",["muda com a quantidade produzida","fica igual todo mês","só existe no escritório","é sempre indireto"],0,"Variável acompanha o volume: produzindo o dobro, gasta o dobro."],
+ ["Um custo fixo...",["fica igual no mês, produzindo muito ou pouco","muda a cada unidade","é sempre matéria-prima","não entra na DRE"],0,"Fixo não depende da quantidade dentro do mês."],
+ ["No custeio variável, os custos fixos...",["vão inteiros para o resultado do mês","são rateados entre os produtos","ficam no estoque","são ignorados"],0,"No custeio variável o produto só recebe o variável; os fixos vão para o resultado."],
+ ["Qual método a prova do professor usa?",["Custeio variável","Custeio por absorção","Custeio ABC","Custo padrão"],0,"O enunciado diz: o resultado se dá pelo critério do custeio variável."],
+ ["Qual método é o aceito pelo fisco?",["Custeio por absorção","Custeio variável","Custeio direto","Nenhum"],0,"O custeio por absorção é o fiscal; o variável é gerencial."],
+ ["Os custos das MPs estão 'líquidos, já descontados os tributos'. O que fazer?",["Usar o valor da nota como está","Descontar 23% de tributos","Somar os tributos","Dividir por 0,39"],0,"Se já estão líquidos, não se desconta mais nada."],
+ ["Margem de contribuição é...",["o que sobra da venda depois de todos os gastos variáveis","o lucro líquido","a receita menos os custos fixos","o preço menos o lucro"],0,"MC = receita − DVVs − custo variável. Ela paga os fixos e forma o lucro."]];
+const PROD=["A","B","C"];
+
+const GEN={
+T1(){const it=pick(ITENS);return{tipo:"T1",q:`Na prova do professor, como se classifica: <b>${it[0]}</b>?`,choices:CLASSES,ans:it[1],steps:[step(`É ${CLASSES[it[1]].toLowerCase()}. ${["Muda com a quantidade produzida.","É da fábrica, fixo no mês e ligado à produção.","É da fábrica, fixo no mês e de apoio à produção.","Acontece em cada venda e é calculado sobre a receita.","É gasto de administração, fora da fábrica."][it[1]]}`,"",null)]};},
+T1c(){const c=pick(CONC);const ord=[0,1,2,3].sort(()=>Math.random()-.5);return{tipo:"T1c",q:c[0],choices:ord.map(i=>c[1][i]),ans:ord.indexOf(c[2]),steps:[step(c[3],"",null)]};},
+T2(){const m=mkMP(R(0,2)),mp="MP"+R(1,3);return{tipo:"T2",q:`A ${mp} foi comprada por R$ ${fmt(m.valor)}, equivalente a ${fi(m.qty)} ${m.un}. Qual é o custo unitário?`,ans:m.c,tol:.005,unit:"R$",steps:[step("Custo unitário = valor da nota ÷ quantidade comprada.",`${fmt(m.valor)} ÷ ${fi(m.qty)}`,m.c,2,`${key(m.valor)} ÷ ${m.qty} =`)]};},
+T3(){const ms=[0,1,2].map(mkMP),qs=[0,1,2].map(()=>R(10,70)),p=ms.map((m,i)=>r2(qs[i]*m.c)),cv=r2(sum(p)),P=pick(PROD);
+ return{tipo:"T3",q:`Ficha técnica do produto ${P}:<div class="scroll"><table class="tbl"><tr><th>MP</th><th class="n">Custo unitário</th><th class="n">Quantidade</th></tr>${ms.map((m,i)=>`<tr><td>MP${i+1}</td><td class="n">${fmt(m.c)}</td><td class="n">${qs[i]}</td></tr>`).join("")}</table></div>Qual é o custo variável de uma unidade do produto ${P}?`,ans:cv,tol:.005,unit:"R$",
+ steps:[...ms.map((m,i)=>step(`MP${i+1}: quantidade × custo unitário.`,`${qs[i]} × ${fmt(m.c)}`,p[i],2,`${qs[i]} × ${key(m.c)} = M+`)),step("Some as três. Na calculadora, MR mostra a soma da memória. Depois apague a memória.",`${fmt(p[0])} + ${fmt(p[1])} + ${fmt(p[2])}`,cv,2,"MR")]};},
+T3b(){const qs=[R(10,70),R(10,70),R(10,70)],P=pick(PROD),w=R(0,2),f=PROD.indexOf(P)+1;
+ return{tipo:"T3b",q:`Na prova de 16/11 a ficha veio assim, com os números deslocados:<div class="scroll"><table class="tbl" style="max-width:420px"><tr><th>Ficha 0${f}</th><th>Unit</th><th class="n">Quant</th><th>Total</th></tr><tr><td>Produto ${P}</td><td></td><td class="n">${qs[0]}</td><td></td></tr><tr><td>MP1</td><td></td><td class="n">${qs[1]}</td><td></td></tr><tr><td>MP2</td><td></td><td class="n">${qs[2]}</td><td></td></tr><tr><td>MP3</td><td></td><td></td><td></td></tr></table></div>Pela leitura adotada, quanto de <b>MP${w+1}</b> vai em uma unidade do produto ${P}?`,ans:qs[w],tol:0,unit:"",
+ steps:[step("Os três números da coluna Quant são, de cima para baixo, MP1, MP2 e MP3. A linha do produto ficou com o número do MP1 e a linha do MP3 ficou vazia. Se o professor disser outra coisa na prova, siga o que ele disser.",`MP1 = ${qs[0]} · MP2 = ${qs[1]} · MP3 = ${qs[2]} · pedida: MP${w+1}`,qs[w],0)]};},
+T4(){const d=R(25,35),g=R(10,18),l=R(10,20),s=d+g+l,div=(100-s)/100;return{tipo:"T4",q:`Percentuais para formar o preço: DVV ${d}%, gastos fixos ${g}% e margem de lucro ${l}%. Qual é o mark-up divisor?`,ans:div,tol:.0005,unit:"",
+ steps:[step("Some os percentuais e escreva em decimal.",`${d}% + ${g}% + ${l}%`,s/100,2,`${key(d/100)} + ${key(g/100)} + ${key(l/100)} =`),step("Divisor = 1 − soma. É a parte do preço que sobra para pagar o custo variável.",`1 − ${fmt(s/100)}`,div,2,`1 − ${key(s/100)} =`)]};},
+T4b(){const d=R(25,35),g=R(10,18),l=R(10,20),div=(100-d-g-l)/100,m=r4(1/div);return{tipo:"T4b",q:`DVV ${d}%, gastos fixos ${g}% e margem de lucro ${l}%. Qual é o mark-up <b>multiplicador</b>? Use 4 casas.`,ans:m,tol:.00015,unit:"",dec:4,
+ steps:[step("Primeiro o divisor: 1 − soma.",`1 − (${d}% + ${g}% + ${l}%)`,div,2,`1 − ${key((d+g+l)/100)} =`),step("Multiplicador = 1 ÷ divisor.",`1 ÷ ${fmt(div)}`,m,4,`1 ÷ ${key(div)} =`)]};},
+T5(){const cv=R(30000,120000)/100,d=R(25,35),g=R(10,18),l=R(10,20),div=(100-d-g-l)/100,p=r2(cv/div),dado=Math.random()<.5;
+ return{tipo:"T5",q:dado?`O custo variável do produto é R$ ${fmt(cv)} e o mark-up divisor é ${fmt(div)}. Qual é o preço de venda?`:`O custo variável do produto é R$ ${fmt(cv)}. Percentuais para formar o preço: DVV ${d}%, gastos fixos ${g}% e lucro ${l}%. Qual é o preço de venda?`,ans:p,tol:.006,unit:"R$",
+ steps:[...(dado?[]:[step("Divisor = 1 − soma dos percentuais.",`1 − ${fmt((d+g+l)/100)}`,div,2,`1 − ${key((d+g+l)/100)} =`)]),step("Preço = custo variável ÷ divisor. O visor mostra muitas casas: arredonde em 2.",`${fmt(cv)} ÷ ${fmt(div)}`,p,2,`${key(cv)} ÷ ${key(div)} =`)]};},
+T6(){const ps=[0,1,2].map(()=>R(80000,300000)/100),qs=[0,1,2].map(()=>R(30,120)),rs=ps.map((p,i)=>r2(p*qs[i])),tot=r2(sum(rs));
+ return{tipo:"T6",q:`Preços e quantidades vendidas:<div class="scroll"><table class="tbl"><tr><th>Produto</th><th class="n">Preço</th><th class="n">Quantidade</th></tr>${PROD.map((k,i)=>`<tr><td>${k}</td><td class="n">${fmt(ps[i])}</td><td class="n">${qs[i]}</td></tr>`).join("")}</table></div>Qual é o faturamento total (receita bruta)?`,ans:tot,tol:.015,unit:"R$",
+ steps:[...PROD.map((k,i)=>step(`Receita de ${k} = preço × quantidade.`,`${fmt(ps[i])} × ${qs[i]}`,rs[i],2,`${key(ps[i])} × ${qs[i]} = M+`)),step("Some as três receitas.",rs.map(v=>fmt(v)).join(" + "),tot,2,"MR")]};},
+T7(){const rec=r2(R(80000,300000)/100*R(30,120)),t=R(15,25),f=R(3,8),c=R(2,5),vt=r2(rec*t/100),vf=r2(rec*f/100),vc=r2(rec*c/100),dv=r2(vt+vf+vc),ms=r2(rec-dv),pedeMS=Math.random()<.5;
+ return{tipo:"T7",q:`A receita do produto foi R$ ${fmt(rec)}. Tributos ${t}%, frete ${f}% e comissão ${c}% sobre as vendas. Qual é ${pedeMS?"a <b>margem sobre vendas</b>":"o <b>total das DVVs</b>"}?`,ans:pedeMS?ms:dv,tol:.025,unit:"R$",
+ steps:[step("Tributos = receita × percentual.",`${fmt(rec)} × ${t}%`,vt,2,`${key(rec)} × ${key(t/100)} =`),step("Frete = receita × percentual.",`${fmt(rec)} × ${f}%`,vf,2,`${key(rec)} × ${key(f/100)} =`),step("Comissão = receita × percentual.",`${fmt(rec)} × ${c}%`,vc,2,`${key(rec)} × ${key(c/100)} =`),step("Total das DVVs.",`${fmt(vt)} + ${fmt(vf)} + ${fmt(vc)}`,dv,2),...(pedeMS?[step("Margem sobre vendas = receita − DVVs.",`${fmt(rec)} − ${fmt(dv)}`,ms,2,`${key(rec)} − ${key(dv)} =`)]:[])]};},
+T8(){const p=R(80000,300000)/100,n=R(30,120),dvp=R(25,35),cv=r2(p*(R(30,50)/100)),rec=r2(p*n),dv=r2(rec*dvp/100),ms=r2(rec-dv),cvt=r2(cv*n),mc=r2(ms-cvt),k=pick(["mc","mc","mcp","mcu"]);
+ const ask={mc:"a <b>margem de contribuição</b> do produto",mcp:"a <b>margem de contribuição em %</b>",mcu:"a <b>margem de contribuição unitária</b>"}[k];
+ const ans={mc,mcp:r2(mc/rec*100),mcu:r2(mc/n)}[k];
+ const extra={mc:[],mcp:[step("MC % = MC ÷ receita × 100.",`${fmt(mc)} ÷ ${fmt(rec)} × 100`,r2(mc/rec*100),2,`${key(mc)} ÷ ${key(rec)} × 100 =`)],mcu:[step("MC unitária = MC ÷ quantidade.",`${fmt(mc)} ÷ ${n}`,r2(mc/n),2,`${key(mc)} ÷ ${n} =`)]}[k];
+ return{tipo:"T8",q:`Produto vendido a R$ ${fmt(p)}, ${n} unidades. DVVs de ${dvp}% sobre a receita. Custo variável unitário R$ ${fmt(cv)}. Qual é ${ask}?`,ans,tol:k==="mcp"?.015:.025,unit:k==="mcp"?"%":"R$",
+ steps:[step("Receita = preço × quantidade.",`${fmt(p)} × ${n}`,rec,2,`${key(p)} × ${n} =`),step("DVVs = receita × percentual.",`${fmt(rec)} × ${dvp}%`,dv,2,`${key(rec)} × ${key(dvp/100)} =`),step("Margem sobre vendas = receita − DVVs.",`${fmt(rec)} − ${fmt(dv)}`,ms,2),step("Custo variável vendido = custo unitário × quantidade.",`${fmt(cv)} × ${n}`,cvt,2,`${key(cv)} × ${n} =`),step("MC = margem sobre vendas − custo variável vendido.",`${fmt(ms)} − ${fmt(cvt)}`,mc,2),...extra]};},
+T9(){const rb=r2(R(20000000,45000000)/100),t=R(15,25),tp=pick(["rl","rl","rb","valor"]),p=R(2,6),val=R(50,150)*100,trib=r2(rb*t/100),rl=r2(rb-trib);
+ const txt={rl:`${p}% sobre a receita líquida`,rb:`${p}% sobre a receita bruta`,valor:`R$ ${fmt(val)} no período`}[tp];
+ const ans={rl:r2(rl*p/100),rb:r2(rb*p/100),valor:val}[tp];
+ const st={rl:[step("Tributos = receita bruta × percentual.",`${fmt(rb)} × ${t}%`,trib,2,`${key(rb)} × ${key(t/100)} =`),step("Receita líquida = receita bruta − tributos.",`${fmt(rb)} − ${fmt(trib)}`,rl,2),step("Despesas operacionais = receita líquida × percentual.",`${fmt(rl)} × ${p}%`,ans,2,`${key(rl)} × ${key(p/100)} =`)],rb:[step("A base aqui é a receita bruta, sem descontar nada.",`${fmt(rb)} × ${p}%`,ans,2,`${key(rb)} × ${key(p/100)} =`)],valor:[step("Aqui a despesa é um valor em reais. Não multiplique por nada.","Valor dado",val,2)]}[tp];
+ return{tipo:"T9",q:`Receita bruta R$ ${fmt(rb)}, tributos de ${t}% sobre as vendas. Grupo de despesas operacionais: <b>${txt}</b>. Qual é o valor das despesas operacionais?`,ans,tol:.025,unit:"R$",steps:st};},
+T10(){const mc=r2(R(6000000,15000000)/100),fd=[R(150,250)*100,R(30,70)*100,R(25,50)*100],fx=[R(50,90)*100,R(15,35)*100,R(8,20)*100],desp=r2(R(800000,1500000)/100),tfd=sum(fd),tfx=sum(fx),fab=r2(mc-tfd-tfx),ll=r2(fab-desp),rb=r2(mc/(R(28,40)/100)),k=Math.random()<.6?"ll":"mg";
+ const ans=k==="ll"?ll:r2(ll/rb*100);
+ return{tipo:"T10",q:`MC total R$ ${fmt(mc)}. Fixos diretos: ${fd.map(v=>fmt(v)).join(", ")}. Fixos indiretos: ${fx.map(v=>fmt(v)).join(", ")}. Despesas operacionais R$ ${fmt(desp)}.${k==="mg"?` Receita bruta R$ ${fmt(rb)}.`:""} Qual é ${k==="ll"?"o <b>lucro líquido</b>":"a <b>margem de lucro</b> em %"}?`,ans,tol:k==="ll"?.025:.015,unit:k==="ll"?"R$":"%",
+ steps:[step("Some os custos fixos diretos.",fd.map(v=>fmt(v)).join(" + "),tfd,2),step("Some os custos fixos indiretos.",fx.map(v=>fmt(v)).join(" + "),tfx,2),step("Resultado da fábrica = MC − fixos diretos − fixos indiretos.",`${fmt(mc)} − ${fmt(tfd)} − ${fmt(tfx)}`,fab,2,`${key(mc)} − ${tfd} − ${tfx} =`),step("Lucro líquido = resultado da fábrica − despesas operacionais.",`${fmt(fab)} − ${fmt(desp)}`,ll,2),...(k==="mg"?[step("Margem de lucro = lucro líquido ÷ receita bruta × 100.",`${fmt(ll)} ÷ ${fmt(rb)} × 100`,r2(ll/rb*100),2,`${key(ll)} ÷ ${key(rb)} × 100 =`)]:[])]};},
+T11(){const k=pick(["mult","emb","pec","pee","pef","msg","mch"]);
+ if(k==="mult")return GEN.T4b();
+ if(k==="emb"){const cv=R(30000,90000)/100,d=R(25,35),g=R(10,18),pr=r2(cv/((100-d-g-R(8,22))/100)+R(-3000,3000)/100),ml=r2((1-d/100-g/100-cv/pr)*100);
+  return{tipo:"T11",q:`O preço já está definido: R$ ${fmt(pr)}. Custo variável R$ ${fmt(cv)}, DVV ${d}% e gastos fixos ${g}%. Qual margem de lucro (%) esse preço embute?`,ans:ml,tol:.02,unit:"%",steps:[step("Quanto do preço o custo variável ocupa: CV ÷ preço.",`${fmt(cv)} ÷ ${fmt(pr)}`,r4(cv/pr),4,`${key(cv)} ÷ ${key(pr)} =`),step("Margem = 100% − DVV − gastos fixos − parte do CV.",`100% − ${d}% − ${g}% − ${fmt(cv/pr*100)}%`,ml,2)]};}
+ const fix=R(300,800)*100,mcp=R(25,45),pec=r2(fix/(mcp/100));
+ if(k==="pec")return{tipo:"T11",q:`Gastos fixos totais R$ ${fmt(fix)}. Margem de contribuição de ${mcp}% das vendas. Qual é o ponto de equilíbrio contábil em reais?`,ans:pec,tol:.6,unit:"R$",steps:[step("PE contábil = gastos fixos ÷ MC %.",`${fmt(fix)} ÷ ${fmt(mcp/100)}`,pec,2,`${fix} ÷ ${key(mcp/100)} =`)]};
+ if(k==="pee"){const co=R(100,400)*100,v=r2((fix+co)/(mcp/100));return{tipo:"T11",q:`Gastos fixos R$ ${fmt(fix)}, custo de oportunidade R$ ${fmt(co)} no mês, MC de ${mcp}%. Qual é o ponto de equilíbrio econômico?`,ans:v,tol:.6,unit:"R$",steps:[step("Some fixos e custo de oportunidade.",`${fmt(fix)} + ${fmt(co)}`,fix+co,2),step("Divida pela MC %.",`${fmt(fix+co)} ÷ ${fmt(mcp/100)}`,v,2,`${fix+co} ÷ ${key(mcp/100)} =`)]};}
+ if(k==="pef"){const dp=R(20,80)*100,am=R(0,40)*100,v=r2((fix-dp+am)/(mcp/100));return{tipo:"T11",q:`Gastos fixos R$ ${fmt(fix)}, dos quais R$ ${fmt(dp)} são depreciação. Parcelas de empréstimo pagas no mês: R$ ${fmt(am)}. MC de ${mcp}%. Qual é o ponto de equilíbrio financeiro?`,ans:v,tol:.6,unit:"R$",steps:[step("Tire a depreciação (não sai do caixa) e some as parcelas (saem do caixa).",`${fmt(fix)} − ${fmt(dp)} + ${fmt(am)}`,fix-dp+am,2),step("Divida pela MC %.",`${fmt(fix-dp+am)} ÷ ${fmt(mcp/100)}`,v,2,`${fix-dp+am} ÷ ${key(mcp/100)} =`)]};}
+ if(k==="msg"){const rec=r2(pec*(R(80,170)/100)),v=r2((rec-pec)/rec*100);return{tipo:"T11",q:`Receita do mês R$ ${fmt(rec)}. Ponto de equilíbrio contábil R$ ${fmt(pec)}. Qual é a margem de segurança em %?`,ans:v,tol:.015,unit:"%",steps:[step("Margem de segurança = (receita − PE) ÷ receita × 100. Se der negativa, a empresa está abaixo do equilíbrio.",`(${fmt(rec)} − ${fmt(pec)}) ÷ ${fmt(rec)} × 100`,v,2,`${key(rec)} − ${key(pec)} = ÷ ${key(rec)} × 100 =`)]};}
+ const mcu=[R(5000,15000)/100,R(5000,15000)/100,R(5000,15000)/100],h=[pick([1,1.5,2,2.5]),pick([1,1.5,2,2.5]),pick([1,1.5,2,2.5])],mh=mcu.map((m,i)=>r2(m/h[i]));const best=mh.indexOf(Math.max(...mh));
+ if(new Set(mh).size<3)return GEN.T11();
+ return{tipo:"T11",q:`A máquina tem horas limitadas. MC unitária e horas por unidade: ${PROD.map((p,i)=>`${p}: R$ ${fmt(mcu[i])} e ${fmt(h[i],1)} h`).join(" · ")}. Qual produto deve ser produzido primeiro?`,choices:PROD.map(p=>"Produto "+p),ans:best,steps:PROD.map((p,i)=>step(`MC por hora de ${p} = MC unitária ÷ horas.`,`${fmt(mcu[i])} ÷ ${fmt(h[i],1)}`,mh[i],2)).concat([step(`Produza primeiro o de maior MC por hora: ${PROD[best]}.`,"",null)])};}
+};
+const TIPOS={T1:"Classificar gastos",T1c:"Conceitos",T2:"Custo unitário da MP",T3:"Ficha técnica",T3b:"Ficha desalinhada",T4:"Mark-up divisor",T4b:"Mark-up multiplicador",T5:"Preço de venda",T6:"Faturamento",T7:"DVVs e margem sobre vendas",T8:"Margem de contribuição",T9:"Despesas operacionais",T10:"Lucro e margem de lucro",T11:"Variações do professor"};
+
+// ---------------------------------------------------------------- prova completa
+function genProva(){
+ const nomes=["Indústria Eficiente em Custos S.A.","Metalúrgica Boa Forma S.A.","Indústria Serra Azul Ltda.","Móveis Oeste Ltda.","Plásticos Vale Verde Ltda.","Têxtil Alto Uruguai S.A."];
+ let mp,fic,div,trib,fre,com,gf,ml,dvv;
+ do{mp=[0,1,2].map(mkMP);fic=PROD.map(()=>[R(20,60),R(15,60),R(15,60)]);trib=R(15,25);fre=R(3,8);com=R(2,5);dvv=trib+fre+com;gf=R(10,18);ml=R(10,20);div=(100-dvv-gf-ml)/100;}while(div<.28||div>.5);
+ const qtd=PROD.map(()=>R(4,12)*10),fdir=[R(150,260)*100,R(30,70)*100,R(25,50)*100],find=[R(50,90)*100,R(15,35)*100,R(8,20)*100];
+ const desp=pick([["rl",R(3,6)],["rl",R(3,6)],["rb",R(2,5)],["valor",R(60,140)*100]]);
+ const cu=mp.map(m=>m.c),P={};
+ PROD.forEach((k,i)=>{const cv=r2(sum(fic[i].map((q,j)=>q*cu[j]))),p=r2(cv/div),n=qtd[i],rec=r2(p*n),t=r2(rec*trib/100),f=r2(rec*fre/100),c=r2(rec*com/100),dv=r2(t+f+c),ms=r2(rec-dv),cvt=r2(cv*n),mc=r2(ms-cvt);P[k]={cv,p,n,rec,t,f,c,dv,ms,cvt,mc};});
+ const T={};["rec","t","f","c","dv","ms","cvt","mc"].forEach(f=>T[f]=r2(sum(PROD.map(k=>P[k][f]))));
+ T.fd=sum(fdir);T.fi=sum(find);T.fab=r2(T.mc-T.fd-T.fi);
+ T.desp=desp[0]==="rl"?r2((T.rec-T.t)*desp[1]/100):desp[0]==="rb"?r2(T.rec*desp[1]/100):desp[1];
+ T.ll=r2(T.fab-T.desp);T.mg=r2(T.ll/T.rec*100);
+ return{empresa:pick(nomes),mp,fic,qtd,fdir,find,trib,fre,com,dvv,gf,ml,div,desp,cu,P,T,t0:Date.now()};
+}
+
+// ---------------------------------------------------------------- níveis e teoria
+const LV=[
+{n:1,t:"Vocabulário dos custos",s:"Custo, despesa, fixo, variável, direto, indireto",types:["T1","T1","T1c"],
+ th:`<p><b>Gasto</b> é tudo o que a empresa paga para ter um bem ou serviço. Todo gasto vira uma destas três coisas:</p>
+ <div class="scroll"><table><tr><th>Vira</th><th>Quando</th><th>Exemplo</th></tr><tr><td><b>Custo</b></td><td>é gasto da fábrica, para produzir</td><td>matéria-prima, salário da produção</td></tr><tr><td><b>Despesa</b></td><td>é gasto fora da fábrica, para vender e administrar</td><td>comissão, contador</td></tr><tr><td><b>Investimento</b></td><td>fica guardado para usar depois</td><td>estoque, máquina</td></tr></table></div>
+ <p><b>Variável</b> muda com a quantidade: produzindo o dobro, gasta o dobro. <b>Fixo</b> fica igual no mês. <b>Direto</b> se mede no produto ou na produção sem rateio. <b>Indireto</b> precisa de rateio.</p>
+ <p><b>Custeio variável</b>: o produto recebe só os gastos variáveis, e os fixos vão inteiros para o resultado do mês. É o método da prova. O <b>custeio por absorção</b> joga todos os custos da fábrica no produto e é o que o fisco aceita.</p>
+ <h3>Como o professor classifica na prova</h3>
+ <div class="scroll"><table><tr><th>Item</th><th>Onde entra</th></tr><tr><td>Matéria-prima (MP1, MP2, MP3)</td><td>Custo variável, pela ficha técnica</td></tr><tr><td>Mão de obra com encargos, manutenções, depreciação</td><td>Custos fixos diretos</td></tr><tr><td>Energia elétrica, mão de obra indireta, outros custos</td><td>Custos fixos indiretos</td></tr><tr><td>Tributos, frete e comissão</td><td>Despesas variáveis de venda (DVVs)</td></tr><tr><td>Despesas operacionais</td><td>Depois do resultado da fábrica</td></tr></table></div>
+ <div class="simple"><b>Em palavras simples:</b> numa pizzaria, queijo e massa são custo variável; o salário do pizzaiolo e o aluguel do forno são custo fixo; o imposto da nota e a taxa do motoboy por entrega são despesas variáveis de venda; o contador é despesa operacional.</div>`,
+ ex:[["Por que no custeio variável os fixos não vão para o produto?","Porque não mudam com a quantidade. Se fossem divididos entre os produtos, o custo de cada um dependeria de um critério de rateio escolhido por alguém. No custeio variável eles vão inteiros para o resultado do mês."],["Qual a diferença entre custo e despesa?","Custo é gasto da fábrica, para produzir. Despesa é gasto para vender e administrar, fora da fábrica."]]},
+{n:2,t:"Custo unitário da matéria-prima",s:"Valor da nota ÷ quantidade",types:["T2"],passo:1,
+ th:`<p class="formula">Custo unitário = valor da nota ÷ quantidade comprada</p>
+ <p>É o preço de 1 kg ou de 1 unidade. A prova diz que os custos estão <b>líquidos, já descontados os tributos</b>: use o valor da nota como está.</p>
+ <div class="simple"><b>Em palavras simples:</b> se 1.000 kg custaram R$ 4.250,00, cada quilo custou 4.250 dividido por 1.000, ou seja, R$ 4,25.<br><span class="kbd">4250 ÷ 1000 =</span> → 4,25</div>
+ <div class="trap"><b>Armadilha:</b> dividir ao contrário (1.000 ÷ 4.250 = 0,235). Pergunte-se: 1 kg custaria 23 centavos se o total foi R$ 4.250? Não faz sentido.</div>`,
+ ex:[["O que é o custo unitário?","É quanto custa 1 kg ou 1 unidade da matéria-prima: o valor total da nota dividido pela quantidade."],["Por que não desconto imposto?","Porque o enunciado diz que os custos já estão líquidos, já descontados os tributos."]]},
+{n:3,t:"Ficha técnica e custo variável",s:"Quantidade × custo unitário, somado",types:["T3","T3","T3b"],passo:2,
+ th:`<p class="formula">Custo variável = qtd MP1 × custo MP1 + qtd MP2 × custo MP2 + qtd MP3 × custo MP3</p>
+ <p>A ficha técnica diz quanto de cada matéria-prima vai em <b>uma</b> unidade do produto. Multiplicando pelo custo unitário e somando, sai o custo variável (CV) de uma unidade.</p>
+ <div class="simple"><b>Na calculadora, com a memória:</b><br><span class="kbd">35 × 4.25 = M+</span> <span class="kbd">50 × 6.6 = M+</span> <span class="kbd">40 × 8.5 = M+</span> <span class="kbd">MR</span> → 818,75<br>Antes do próximo produto, apague a memória com <span class="kbd">MC</span> ou <span class="kbd">CM</span>.</div>
+ <div class="trap"><b>Armadilha da prova de 16/11:</b> a tabela da ficha veio desalinhada. O número na linha do produto era o do MP1, e a linha do MP3 ficou vazia. Confira que cada produto tem três quantidades.</div>`,
+ ex:[["O que a ficha técnica mostra?","Quanto de cada matéria-prima vai em uma unidade do produto."],["Como sai o custo variável de uma unidade?","Multiplico a quantidade de cada MP pelo custo unitário dela e somo os três resultados."]]},
+{n:4,t:"Mark-up divisor e multiplicador",s:"1 − soma dos percentuais",types:["T4","T4","T4b"],passo:3,
+ th:`<p class="formula">Divisor = 1 − (DVV% + gastos fixos% + margem de lucro%)<br>Multiplicador = 1 ÷ divisor</p>
+ <div class="simple"><b>Em palavras simples:</b> pense em R$ 100 de preço. Na prova de 16/11, R$ 32 vão para tributos, frete e comissão, R$ 14 para os gastos fixos e R$ 15 são lucro. Somam R$ 61. <b>Sobram R$ 39</b> para pagar a matéria-prima. Por isso o divisor é 0,39: o custo variável é 39% do preço.</div>
+ <p>Os percentuais vêm da frase "os percentuais para a formação de preços são de...". Escreva cada um em decimal: 32% = 0,32.</p>
+ <p><span class="kbd">0.32 + 0.14 + 0.15 =</span> → 0,61 e depois <span class="kbd">1 − 0.61 =</span> → 0,39</p>
+ <div class="trap"><b>Armadilha:</b> dividir pelo 0,61. O divisor é o que <b>sobra</b>, não a soma.</div>`,
+ ex:[["Por que o divisor é 1 menos a soma?","Porque o preço inteiro é 100%. Tirando o que vai para DVV, fixos e lucro, sobra a parte que paga o custo variável."],["Para que serve o multiplicador?","Para chegar ao mesmo preço multiplicando: preço = custo variável × (1 ÷ divisor)."]]},
+{n:5,t:"Preço de venda",s:"Custo variável ÷ divisor",types:["T5"],passo:4,
+ th:`<p class="formula">Preço = custo variável ÷ divisor</p>
+ <p>O visor mostra muitas casas, como 2.099,358974. <b>Arredonde em 2 casas</b> (5 ou mais sobe) e use esse preço arredondado no resto da prova.</p>
+ <div class="simple"><b>Conferência rápida:</b> preço × divisor deve voltar ao custo variável. 2.099,36 × 0,39 = 818,75.</div>
+ <div class="trap"><b>Armadilha:</b> usar o preço com muitas casas em um produto e arredondado em outro. Arredonde todos do mesmo jeito.</div>`,
+ ex:[["Como confiro se o preço está certo?","Multiplico o preço pelo divisor: tem que dar o custo variável."],["Por que arredondar?","Porque preço é dinheiro, em centavos. E o resto da prova usa o preço arredondado."]]},
+{n:6,t:"Faturamento",s:"Preço × quantidade · aqui são 6 pontos",types:["T6"],passo:5,pts:6,
+ th:`<p class="formula">Receita do produto = preço × quantidade vendida<br>Faturamento = soma das receitas</p>
+ <p>Chegar certo até aqui vale <b>6 dos 10 pontos</b>. Os passos 1 a 5 são a parte mais importante da prova.</p>
+ <div class="simple"><b>Na calculadora:</b> <span class="kbd">2099.36 × 60 = M+</span> <span class="kbd">2196.79 × 50 = M+</span> <span class="kbd">2453.21 × 70 = M+</span> <span class="kbd">MR</span> → 407.525,80</div>`,
+ ex:[["Por que o faturamento vale 6 pontos?","Porque para chegar nele é preciso acertar o custo das MPs, as fichas, o divisor e os preços. É a base de toda a DRE."]]},
+{n:7,t:"DVVs e margem sobre vendas",s:"Tributos, frete e comissão sobre a receita",types:["T7"],passo:6,
+ th:`<p class="formula">DVVs = tributos + frete + comissão, cada um = receita × %<br>Margem sobre vendas = receita − DVVs</p>
+ <p>As despesas variáveis de venda acontecem em cada venda e são calculadas sobre a <b>receita</b>, produto por produto.</p>
+ <div class="simple"><b>Atalho:</b> se a soma é 32%, as DVVs são receita × 0,32, e a margem sobre vendas é receita × 0,68. Pode dar 1 centavo de diferença do cálculo item por item, o que é normal.</div>
+ <div class="trap"><b>Armadilha:</b> calcular a DVV sobre o custo variável. É sempre sobre a receita.</div>`,
+ ex:[["Sobre o que se calculam tributos, frete e comissão?","Sobre a receita de cada produto."]]},
+{n:8,t:"Margem de contribuição",s:"Margem sobre vendas − custo variável · aqui são 8 pontos",types:["T8"],passo:7,pts:8,
+ th:`<p class="formula">Custo variável vendido = CV unitário × quantidade<br>MC = margem sobre vendas − custo variável vendido</p>
+ <p>A margem de contribuição é o que cada produto deixa para pagar os gastos fixos e formar o lucro. Acertar até aqui vale <b>8 pontos</b>.</p>
+ <p>MC % = MC ÷ receita. MC unitária = MC ÷ quantidade.</p>
+ <div class="simple"><b>Em palavras simples:</b> é o dinheiro que sobra de cada venda depois de pagar tudo o que só existe porque a venda aconteceu.</div>`,
+ ex:[["O que a margem de contribuição mostra?","Quanto cada produto sobra, depois dos gastos variáveis, para pagar os fixos e dar lucro."],["Qual produto contribui mais?","O de maior MC em reais no total; para comparar eficiência, olho a MC %."]]},
+{n:9,t:"Lucro líquido e margem de lucro",s:"Fixos, despesas operacionais e margem · 10 pontos",types:["T9","T10","T10"],passo:8,pts:10,
+ th:`<p class="formula">Resultado da fábrica = MC total − fixos diretos − fixos indiretos<br>Lucro líquido = resultado da fábrica − despesas operacionais<br>Margem de lucro = lucro líquido ÷ receita bruta</p>
+ <p>Os custos fixos aparecem <b>só no total</b>, nunca por produto. Some cada grupo antes de subtrair.</p>
+ <div class="trap"><b>Leia a base das despesas operacionais:</b> "sobre a receita líquida" (receita bruta − tributos), "sobre a receita bruta", ou um valor fixo em reais. Na prova, escreva a base que usou, por exemplo: receita líquida = RB − tributos = 313.794,87.</div>`,
+ ex:[["Por que os fixos não aparecem por produto?","Porque no custeio variável eles não são rateados: entram inteiros no total do mês."],["Como sai a margem de lucro?","Lucro líquido dividido pela receita bruta, vezes 100."]]},
+{n:10,t:"Prova completa",s:"Simulado inteiro com nota de 0 a 10",prova:true,
+ th:`<p>Aqui você resolve uma prova inteira no formato do professor, com números novos a cada vez. A nota segue a regra da prova: 2 pontos antes do faturamento, 6 até o faturamento, 8 até a margem de contribuição e 10 até o lucro líquido.</p>`,ex:[]},
+{n:11,t:"Variações do professor",s:"Multiplicador, preço dado, equilíbrio, fator limitante",types:["T11"],
+ th:`<p>Se o professor mudar a pergunta, quase sempre é uma destas:</p>
+ <div class="scroll"><table><tr><th>Pergunta</th><th>Fórmula</th></tr><tr><td>Mark-up multiplicador</td><td>1 ÷ divisor</td></tr><tr><td>Margem embutida num preço dado</td><td>100% − DVV% − fixos% − (CV ÷ preço)</td></tr><tr><td>PE contábil</td><td>gastos fixos ÷ MC %</td></tr><tr><td>PE econômico</td><td>(fixos + custo de oportunidade) ÷ MC %</td></tr><tr><td>PE financeiro</td><td>(fixos − depreciação + parcelas de empréstimo) ÷ MC %</td></tr><tr><td>Margem de segurança</td><td>(receita − PE) ÷ receita</td></tr><tr><td>Fator limitante</td><td>MC por hora = MC unitária ÷ horas; produzir primeiro o de maior MC por hora</td></tr></table></div>
+ <div class="simple"><b>Em palavras simples:</b> o ponto de equilíbrio é a receita que só paga as contas. O econômico também paga o que o dinheiro dos sócios renderia aplicado. O financeiro olha só o caixa.</div>`,
+ ex:[["Qual a diferença entre os três pontos de equilíbrio?","Contábil: paga os fixos. Econômico: paga os fixos e o custo de oportunidade. Financeiro: tira a depreciação, que não sai do caixa, e soma as parcelas de empréstimo."]]},
+{n:12,t:"Revisão intercalada",s:"Tudo da parte 1 misturado, como na prova",types:"mix",
+ th:`<p>Aqui as questões dos níveis 1 a 11 vêm misturadas. Isso obriga você a reconhecer <b>que tipo de conta</b> cada pergunta pede, que é exatamente o que a prova exige. Os tipos em que você mais errou aparecem com mais frequência.</p>`,ex:[["Por que misturar ajuda?","Porque na prova ninguém avisa qual fórmula usar. Treinando misturado, você aprende a escolher a fórmula certa."]]}
+];
+// ================================================================ parte 2 · o resto da apostila até o capítulo 3
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const tr2=v=>Math.trunc((v+(v>=0?1e-9:-1e-9))*100)/100;
+const fp=v=>String(+(+v).toFixed(2)).replace(".",",");
+const mcq=(tipo,it)=>{const ord=shuf([0,1,2,3]);return{tipo,q:it[0],choices:ord.map(i=>it[1][i]),ans:ord.indexOf(0),steps:[step(it[2],"",null)]};};
+const CHOICE=new Set(["T1","T1c","G1","G1c","G2","G2d","G3","G3c","G4b","G5c","G7c","VF"]);
+
+const GASTO5=["Custo","Despesa","Investimento","Desembolso","Perda"];
+const OPER=[
+ ["Compra de matéria-prima a prazo",2,"A matéria-prima entra no estoque e ainda não foi consumida. Só vira custo quando for usada na produção."],
+ ["Pagamento da duplicata da matéria-prima",3,"É a saída do dinheiro do caixa."],
+ ["Matéria-prima retirada do estoque e usada na produção",0,"Foi consumida na produção, a atividade-fim."],
+ ["Consumo de material de embalagem na fábrica",0,"Consumido na produção."],
+ ["Energia elétrica das máquinas da produção",0,"Consumida na fábrica, para produzir."],
+ ["Depreciação da máquina da linha de produção",0,"É o desgaste de um bem usado na produção."],
+ ["Compra de uma máquina para a fábrica",2,"Vai para o ativo imobilizado. Vira custo aos poucos, pela depreciação."],
+ ["Compra de um computador para o escritório",2,"Vai para o ativo imobilizado."],
+ ["Consumo de papel no escritório",1,"Gasto para administrar, a atividade-meio."],
+ ["Comissão paga ao vendedor",1,"Gasto para vender."],
+ ["Salário do pessoal da contabilidade",1,"Gasto para administrar o negócio."],
+ ["Propaganda da empresa na rádio",1,"Gasto para vender."],
+ ["Juros pagos ao banco pelo empréstimo",1,"Despesa financeira: remunera o capital de terceiros."],
+ ["Saída de dinheiro do caixa para pagar a folha do mês anterior",3,"O gasto já aconteceu no mês anterior. Agora é só a saída do dinheiro."],
+ ["Baixa de duplicatas por falência do cliente",4,"Involuntária e anormal."],
+ ["Incêndio que destruiu parte do estoque",4,"Involuntário e anormal."],
+ ["Enchente que estragou matéria-prima no depósito",4,"Involuntária e anormal."]];
+const CONC2=[
+ ["O que é desembolso?",["A saída do dinheiro do caixa, que pode ser antes, durante ou depois do gasto","O gasto consumido na produção","Um gasto involuntário e anormal","O gasto que vai para o estoque"],"Desembolso é o pagamento em si. A compra pode ser hoje e o pagamento daqui a 30 dias."],
+ ["O que é perda?",["Um gasto involuntário e anormal, como um incêndio","Um gasto para vender","A saída de dinheiro do caixa","O retrabalho de uma peça"],"Perda não é planejada nem normal: incêndio, enchente, falência de um cliente."],
+ ["O que é desperdício, para autores como Wernke?",["Um gasto que não agrega valor para o cliente, como o retrabalho","Um incêndio no estoque","A compra de uma máquina","O salário do escritório"],"Desperdício é gasto que o cliente não reconhece como valor: retrabalho, espera, movimentação à toa."],
+ ["O que é o custo fiscal?",["O que atende às obrigações fiscais: todos os custos de produção vão para o estoque e, na venda, para o CPV","O custo usado para decidir o preço","O custo só dos variáveis","O valor do imposto pago"],"Para o fisco, todo custo de produção fica no estoque até a venda. Na venda, vira CPV ou CMV na DRE."],
+ ["Para que serve o custo gerencial?",["Para decidir: formar preço, cortar produto, aceitar pedido","Para calcular o imposto de renda","Para fechar o balanço","Para pagar fornecedores"],"Quem usa é o empresário, o gestor, o gerente."],
+ ["Custo é o gasto da...",["atividade-fim, ligada à produção","atividade-meio, de administrar e vender","área financeira","diretoria"],"Atividade-fim é o que a empresa existe para fazer: produzir. Administrar e vender é atividade-meio, e o gasto dela é despesa."],
+ ["Quando o produto é vendido, o custo dele vai para a DRE como...",["CPV ou CMV","despesa administrativa","investimento","receita financeira"],"CPV é o custo dos produtos vendidos. CMV é o custo das mercadorias vendidas, no comércio."],
+ ["Qual a finalidade da empresa, segundo o professor?",["Dar lucro hoje e no futuro","Pagar menos imposto","Vender o maior volume possível","Ter o menor custo do mercado"],"Frase do professor em aula."],
+ ["O que o professor quis dizer com “preço é preço, custo é custo”?",["Não confundir o que se cobra do cliente com o que se gasta","Que o preço sempre é igual ao custo","Que o custo não importa para o preço","Que o preço é definido pelo fisco"],"O preço é o que se cobra. O custo é o que se gasta. São coisas diferentes."],
+ ["O que são dados fidedignos?",["Dados que refletem a prática real do negócio","Dados copiados de outra empresa","Dados estimados pelo contador","Dados de um único dia"],"Sem dado fiel à realidade, o custo calculado não serve para decidir."],
+ ["Gasto é...",["o termo geral: qualquer sacrifício de dinheiro para ter um bem ou serviço","só o que se gasta na fábrica","só o que sai do caixa","só o que vai para o estoque"],"Gasto é a palavra geral. Depois ele vira custo, despesa ou investimento."]];
+
+const TIPOS4=["Custo variável direto (VD)","Custo variável indireto (VI)","Custo fixo direto (FD)","Custo fixo indireto (FI)"];
+const ITENS4=[
+ ["Matéria-prima",0,"Está no produto e aumenta com a produção. É controlada pela ficha técnica."],
+ ["Material de embalagem",0,"Cada produto leva a sua embalagem."],
+ ["Material de uso e consumo da produção",1,"Varia com a produção, mas não se mede por produto."],
+ ["EPI dos operários",1,"Varia com o consumo da produção, sem medida por produto."],
+ ["Lixas, lubrificantes e estopa da produção",1,"Material de consumo: varia com a produção, sem medida por produto."],
+ ["Mão de obra assalariada da linha de produção",2,"Salário fixo, alocado na produção."],
+ ["Depreciação das máquinas da linha",2,"Fixa e alocada no setor produtivo."],
+ ["Salário da supervisão da fábrica",3,"Cuida de vários produtos ao mesmo tempo."],
+ ["Seguro da fábrica",3,"Fixo e sem medida por produto."],
+ ["Refeitório e enfermaria",3,"Setores de apoio."],
+ ["Monitoramento por câmeras",3,"Apoio à produção."],
+ ["Segurança e medicina do trabalho",3,"Setor de apoio."],
+ ["Laboratório de controle de qualidade",3,"Setor de apoio."]];
+const DESP5=["Despesa administrativa","Despesa de vendas fixa","Despesa variável de venda (DVV)","Despesa financeira","Receita financeira"];
+const ITD=[
+ ["Salários do RH",0,"Serve para administrar o negócio. O RH é despesa operacional."],
+ ["Honorários da contabilidade",0,"Serve para administrar o negócio."],
+ ["Salário da diretoria",0,"Serve para administrar o negócio."],
+ ["Propaganda em rádio e internet",1,"Promove as vendas, mas não muda a cada venda."],
+ ["Salário fixo do vendedor",1,"É ligado a vendas, mas fixo no mês."],
+ ["Tributos sobre a venda",2,"Mudam com o valor vendido."],
+ ["Comissão de 3% sobre as vendas",2,"Muda com o valor vendido."],
+ ["Frete para entregar ao cliente",2,"Acontece a cada venda."],
+ ["Royalties pagos por unidade vendida",2,"Paga-se por usar a marca de outro em cada unidade vendida, como um iogurte com a imagem de um personagem."],
+ ["Juros pagos ao banco",3,"Juros de capital de terceiros. Não são operacionais nem tributários."],
+ ["Juros recebidos de clientes que pagaram atrasado",4,"Não é receita com vendas. É receita financeira."]];
+
+const CENT=["Ficha técnica","Centro produtivo","Centro de apoio","Gastos gerais"];
+const ITC=[
+ ["Cerdas de náilon de cada vassoura",0,"Material medido por unidade: vai pela ficha técnica."],
+ ["Embalagem de cada vassoura",0,"Uma por unidade: ficha técnica."],
+ ["Energia da injetora que faz o cabo",1,"É o setor que faz o produto."],
+ ["Salário de quem monta as cerdas",1,"Setor produtivo."],
+ ["Salário do mecânico de manutenção",2,"Ajuda a produção sem fazer o produto."],
+ ["Combustível da empilhadeira",2,"Logística interna: apoio."],
+ ["Técnico de segurança do trabalho",2,"Apoia todos os setores."],
+ ["Honorários do contador",3,"Serve à empresa toda, sem setor dono."],
+ ["Internet da empresa",3,"Ninguém sabe quanto cada setor usou."],
+ ["Vigilância do prédio",3,"Protege a empresa toda."],
+ ["Água da empresa",3,"Não identificada por setor: vai por rateio."]];
+const BASES=["Horas-homem","Horas-máquina","Área (m²)","Número de empregados"];
+const ITB=[
+ ["Segurança do trabalho numa fábrica manual, intensiva em pessoas",0,"Fábrica intensiva em homem (H): a base são as horas trabalhadas."],
+ ["Supervisão numa linha de montagem manual",0,"Quanto mais horas de gente, mais supervisão."],
+ ["Manutenção das máquinas",1,"Quanto mais a máquina trabalha, mais manutenção."],
+ ["Energia das máquinas numa fábrica automatizada",1,"Fábrica intensiva em máquina (M): horas-máquina."],
+ ["Aluguel do prédio",2,"O aluguel acompanha o espaço que cada setor ocupa."],
+ ["Limpeza do prédio",2,"Acompanha a área."],
+ ["Vigilância do prédio",2,"Protege o espaço."],
+ ["Refeitório",3,"Quem usa são os empregados."],
+ ["EPI e treinamentos",3,"Acompanham o número de pessoas."]];
+const LEV=[
+ ["Segundo o professor, qual a primeira coisa a fazer quando se entra na empresa?",["Extrair os dados pelo balancete e pelos controles internos","Calcular o mark-up","Ratear os custos fixos","Montar a DRE do ano"],"Frase do professor: extrair os dados por meio de balancete e controles internos, num período de 90 dias."],
+ ["Que período de dados o professor recomenda pegar?",["Um período acumulado de 90 dias","Só o último mês","Só a última semana","Cinco anos"],"Noventa dias acumulados diluem as variações de um mês só."],
+ ["Por que não usar um mês só?",["Por causa da sazonalidade: a produção muda ao longo do ano","Porque o fisco proíbe","Porque o balancete é anual","Porque o mês tem poucos dias úteis"],"Exemplo de aula: uma fábrica de sorvetes produz muito menos no inverno."],
+ ["O que diz a Lei de Pareto no levantamento de dados?",["Cerca de 70% das vendas vêm de 30% dos produtos","Todos os produtos vendem igual","30% das vendas vêm de 70% dos clientes","O custo fixo é 70% do total"],"Comece costeando os produtos que mais vendem."],
+ ["Quais são os dois caminhos do esquema do quadro?",["Produtos → fichas técnicas, e processos → centros de custo","Receita → lucro, e custo → despesa","Fisco → balanço, e gestor → DRE","Compras → estoque, e vendas → caixa"],"Produtos vão pela ficha técnica, com consumo × custo unitário. Processos vão pelos centros de custo: produtivos, apoio e gerais."],
+ ["Os gastos dos centros gerais são...",["não identificados, e vão por rateio","identificados por produto","sempre variáveis","lançados no estoque"],"Água, internet, contador: ninguém sabe quanto cada setor usou."],
+ ["Para que serve saber se a fábrica é intensiva em homem (H) ou em máquina (M)?",["Para escolher a base de rateio: horas-homem ou horas-máquina","Para calcular o imposto","Para definir o preço","Para escolher o regime tributário"],"A base de rateio deve ser a mais próxima da causa do gasto."],
+ ["Qual a ordem certa dos passos de um projeto de custeio industrial?",["Conhecer a empresa, extrair os dados de 90 dias, aplicar Pareto, montar fichas técnicas, montar centros de custo, ver a capacidade H ou M","Montar a DRE, calcular o preço, extrair os dados, conhecer a empresa","Calcular o mark-up, ratear os fixos, montar fichas, extrair os dados","Ratear os custos, conhecer a empresa, aplicar Pareto, calcular o lucro"],"É a primeira pergunta típica da prova: cite os passos para um projeto de custeio industrial."]];
+
+const SETORES=[["Corte","Furação","Embalagem"],["Montagem","Pintura","Embalagem"],["Corte","Costura","Acabamento"],["Mistura","Envase","Expedição"],["Usinagem","Solda","Pintura"]];
+const APOIO=["Segurança do trabalho","Logística interna","Manutenção","Almoxarifado","Controle de qualidade"];
+const MET=[
+ ["Qual método de custeio é aceito pelo fisco?",["Custeio por absorção","Custeio variável","Custeio ABC","RKW"],"A absorção é o método fiscal e obrigatório. O variável é gerencial."],
+ ["Marque a incorreta.",["O custeio variável é aceito pelo fisco e separa custos variáveis e fixos","No custeio por absorção, todos os custos de produção vão para o produto","No custeio variável, os custos fixos vão direto para o resultado do período","O custeio variável mostra a margem de contribuição"],"Pegadinha da prova: a segunda metade da frase é verdade, a primeira não. O variável não é aceito pelo fisco."],
+ ["O que é o custeio ABC?",["Custeia as atividades e como cada produto as consome","Põe no produto os custos e as despesas","Unifica a produção numa unidade de esforço","Usa um custo previsto para comparar com o real"],"Activity Based Costing: mais preciso e mais caro de implantar."],
+ ["O que é o RKW?",["Custeio pleno: põe no produto os custos e também as despesas","Custeia as atividades","Só os variáveis vão para o produto","É o método do fisco"],"Pouco usado no Brasil, mas cai em prova."],
+ ["O que é a UEP?",["Unidade de Esforço de Produção: unifica a produção numa unidade comum de esforço","Um tipo de rateio por área","Uma despesa de venda","O custo das mercadorias vendidas"],"Serve para fábricas com muitos produtos diferentes."],
+ ["O que é o custo padrão?",["Um custo previsto, para comparar com o real e achar desvios","O custo exigido pelo fisco","O custo médio do mercado","O custo só dos fixos"],"Se o real fica acima do padrão, o desvio é desfavorável."],
+ ["A produção foi maior que as vendas. Qual método mostra mais lucro?",["Absorção, porque parte do custo fixo fica no estoque","Variável, porque não tem custo fixo","Os dois dão o mesmo lucro","Depende do regime tributário"],"Na absorção, cada unidade em estoque leva junto um pedaço do fixo, que não passa pelo resultado do mês."],
+ ["A produção foi igual às vendas. O que acontece com o lucro nos dois métodos?",["Os dois dão o mesmo lucro","A absorção dá mais","O variável dá mais","Não é possível comparar"],"Sem estoque, todo o fixo passa pelo resultado nos dois métodos."],
+ ["No custeio por absorção, os custos fixos de produção...",["entram no custo do produto e ficam no estoque até a venda","vão inteiros para o resultado do mês","são ignorados","viram despesa financeira"],"Na venda, eles saem do estoque como CPV."],
+ ["Para que serve o custeio variável?",["Para decidir: margem de contribuição, ponto de equilíbrio, pedido especial","Para pagar o imposto de renda","Para montar o balanço oficial","Para avaliar o estoque para o fisco"],"É o método gerencial."]];
+const REG=[
+ ["No Lucro Real, o que a empresa recupera na compra?",["ICMS e PIS/COFINS de 9,25%","Só o ICMS","Nada","Só o PIS/COFINS de 3,65%"],"No Real, o PIS/COFINS é não cumulativo e gera crédito na compra."],
+ ["No Lucro Presumido, o que a empresa recupera na compra?",["Só o ICMS","ICMS e PIS/COFINS","Nada","Só o IPI"],"No Presumido, o PIS/COFINS é cumulativo: 3,65% na venda, sem crédito."],
+ ["No Simples Nacional, o que a empresa recupera na compra?",["Nada: o custo é o valor cheio da nota","Só o ICMS","ICMS e PIS/COFINS","Metade do ICMS"],"No Simples não se aproveita crédito. Paga-se uma guia única sobre a venda."],
+ ["Qual a regra de ouro para formar o preço nos regimes?",["O que se recupera na compra sai do custo, e o que se paga na venda entra no divisor","Todo imposto entra no custo","Todo imposto entra no divisor","Imposto não entra no preço"],"Crédito diminui o custo. Imposto da venda é percentual sobre o preço."],
+ ["Quanto é o PIS/COFINS na venda no Lucro Presumido?",["3,65%, cumulativo","9,25%, não cumulativo","12%","Está dentro da guia única"],"PIS 0,65% + COFINS 3%."],
+ ["Quanto é o PIS/COFINS no Lucro Real?",["9,25%, não cumulativo","3,65%, cumulativo","0%","17%"],"PIS 1,65% + COFINS 7,6%."],
+ ["Como se calcula a alíquota efetiva do Simples?",["(RBT12 × alíquota nominal − parcela a deduzir) ÷ RBT12","RBT12 × alíquota nominal","Alíquota nominal − parcela a deduzir","Faturamento do mês × 12"],"RBT12 é a receita bruta dos últimos 12 meses."]];
+const ANX={I:[[180000,4,0],[360000,7.3,5940],[720000,9.5,13860],[1800000,10.7,22500],[3600000,14.3,87300],[4800000,19,378000]],II:[[180000,4.5,0],[360000,7.8,5940],[720000,10,13860],[1800000,11.2,22500],[3600000,14.7,85500],[4800000,30,720000]]};
+const VFS=[
+ ["Compra de matéria-prima a prazo é custo.",false,"É investimento: a matéria-prima entra no estoque. Vira custo quando é consumida na produção."],
+ ["Desembolso pode acontecer antes, durante ou depois do gasto.",true,"Desembolso é a saída do dinheiro, e ela não precisa coincidir com o gasto."],
+ ["Perda é um gasto involuntário e anormal.",true,"Exemplos: incêndio, enchente, falência de um cliente."],
+ ["O custo fiscal leva todos os custos de produção para o estoque e, na venda, para o CPV.",true,"É assim que o fisco exige."],
+ ["Custo é o gasto da atividade-meio, de administrar e vender.",false,"Isso é despesa. Custo é da atividade-fim, a produção."],
+ ["Juros recebidos dos clientes são receita com vendas.",false,"São receita financeira."],
+ ["Despesa financeira é operacional e está no grupo das despesas tributárias.",false,"Despesa financeira são juros de capital de terceiros. Não é operacional nem tributária."],
+ ["O RH está ligado às despesas operacionais.",true,"O RH é despesa administrativa, que é operacional."],
+ ["Custo variável indireto é o mesmo conceito de material de uso e consumo.",false,"Material de uso e consumo é um exemplo de custo variável indireto, não o mesmo conceito."],
+ ["A embalagem de cada produto é custo fixo.",false,"É custo variável direto: cada unidade leva a sua."],
+ ["Custo fixo indireto e custo variável indireto são de difícil alocação aos produtos.",true,"Por isso precisam de rateio."],
+ ["Royalties pagos por unidade vendida são despesa variável de venda.",true,"Mudam com a quantidade vendida."],
+ ["O custo fixo por unidade diminui quando a produção aumenta.",true,"O mesmo fixo total é dividido por mais unidades."],
+ ["O custo variável por unidade aumenta quando a produção aumenta.",false,"O variável total aumenta. O variável por unidade fica igual."],
+ ["Para levantar os dados, basta analisar o último mês.",false,"O professor pede 90 dias acumulados, por causa da sazonalidade."],
+ ["Pela Lei de Pareto, cerca de 70% das vendas vêm de 30% dos produtos.",true,"Por isso se começa costeando esses produtos."],
+ ["Os gastos dos centros gerais são identificados por setor.",false,"Não são identificados. Por isso vão por rateio."],
+ ["Os custos de apoio e os gerais são rateados entre os setores produtivos.",true,"Só os setores produtivos fazem o produto."],
+ ["O rateio é exato e não depende da base escolhida.",false,"O rateio sempre tem algo de arbitrário. Outra base dá outra divisão."],
+ ["O custeio variável é aceito pelo fisco.",false,"O fisco aceita o custeio por absorção."],
+ ["No custeio por absorção, os custos fixos de produção ficam no estoque até a venda.",true,"Na venda, saem como CPV."],
+ ["Se a produção for maior que as vendas, o lucro pela absorção é maior que pelo variável.",true,"Parte do fixo fica guardada no estoque."],
+ ["O RKW põe no produto os custos e também as despesas.",true,"É o custeio pleno."],
+ ["Todas as despesas antes da margem bruta são variáveis.",true,"Frase do professor em aula."],
+ ["Multiplicar o custo por 1,20 garante 20% de lucro sobre o preço.",false,"Dá 20% sobre o custo. O lucro em % do preço tem que entrar no divisor."],
+ ["O IPI pago na compra é recuperado pelo comércio e não entra no custo.",false,"O comércio não recupera o IPI, então ele é custo."],
+ ["No Simples Nacional a empresa recupera o ICMS da compra.",false,"No Simples não se recupera nada."],
+ ["No Lucro Presumido, o PIS/COFINS é cumulativo.",true,"São 3,65% na venda, sem crédito na compra."],
+ ["No Lucro Real, a empresa recupera ICMS e PIS/COFINS da compra.",true,"O PIS/COFINS de 9,25% é não cumulativo."],
+ ["Despesas variáveis são aquelas ligadas diretamente ao faturamento.",true,"Por isso entram na margem de contribuição."],
+ ["Com capacidade ociosa e fixos iguais, um pedido de MC positiva deve ser recusado se o lucro por unidade, com o fixo rateado, der negativo.",false,"Aceita-se: a MC positiva ajuda a pagar fixos que já existem."],
+ ["Havendo fator limitante, prioriza-se o produto com maior MC por unidade do fator limitante.",true,"É a frase para escrever na prova."],
+ ["Com horas limitadas, deve-se produzir primeiro o produto de maior MC unitária.",false,"Primeiro o de maior MC por hora."],
+ ["No ponto de equilíbrio financeiro, a depreciação é somada aos gastos fixos.",false,"É subtraída, porque não sai do caixa."],
+ ["O ponto de equilíbrio econômico inclui o lucro mínimo ou o custo de oportunidade.",true,"Ele remunera o capital dos sócios."],
+ ["Se o custo real é maior que o padrão, o desvio é favorável.",false,"É desfavorável."],
+ ["A variação de preço multiplica a diferença de preço pela quantidade real.",true,"E a de quantidade multiplica a diferença de quantidade pelo preço padrão."],
+ ["Lucro bruto é a receita líquida menos o CMV.",true,"É a DRE no formato fiscal."]];
+
+Object.assign(GEN,{
+G1(){const it=pick(OPER);return{tipo:"G1",q:`Que nome recebe esta operação: <b>${it[0]}</b>?`,choices:GASTO5,ans:it[1],steps:[step(`É ${GASTO5[it[1]].toLowerCase()}. ${it[2]}`,"",null)]};},
+G1c(){return mcq("G1c",pick(CONC2));},
+G2(){const it=pick(ITENS4);return{tipo:"G2",q:`Como o professor classifica: <b>${it[0]}</b>?`,choices:TIPOS4,ans:it[1],steps:[step(`É ${TIPOS4[it[1]].toLowerCase().replace(/\((\w+)\)/,c=>c.toUpperCase())}. ${it[2]} Regra do professor: VD está no produto, VI está na produção, FD está na produção e alocado, FI está no apoio.`,"",null)]};},
+G2d(){const it=pick(ITD);return{tipo:"G2d",q:`Em que grupo entra: <b>${it[0]}</b>?`,choices:DESP5,ans:it[1],steps:[step(`É ${DESP5[it[1]].toLowerCase().replace("(dvv)","(DVV)")}. ${it[2]}`,"",null)]};},
+G2n(){if(Math.random()<.5){const v=R(4,30)*10000,m=pick([36,48,60,72,84,96,120]),d=r2(v/m);
+  return{tipo:"G2n",q:`Uma máquina da linha de produção custou R$ ${fmt(v)} e será depreciada em ${m} meses. Qual é a depreciação mensal?`,ans:d,alt:[tr2(v/m)],tol:.006,unit:"R$",steps:[step("Depreciação mensal = valor da máquina ÷ meses de vida útil. É custo fixo direto: fixa no mês e alocada na linha.",`${fmt(v)} ÷ ${m}`,d,2,`${v} ÷ ${m} =`)]};}
+ const L=[500,800,1000,1250,2000,2500],F=R(10,60)*1000,q1=pick(L);let q2=pick(L);while(q2===q1)q2=pick(L);const u1=F/q1,u2=F/q2;
+ return{tipo:"G2n",q:`O custo fixo da fábrica é R$ ${fmt(F)} por mês. Em junho foram produzidas ${fi(q1)} unidades e em julho ${fi(q2)}. Qual é o custo fixo por unidade em julho?`,ans:u2,tol:.006,unit:"R$",steps:[step(`Em junho: ${fmt(F)} ÷ ${fi(q1)} = ${fmt(u1)} por unidade.`,"",null),step(`Julho: o mesmo fixo dividido pela nova produção. ${q2>q1?"Produziu mais, o fixo por unidade caiu: diluiu.":"Produziu menos, cada unidade carrega mais fixo."} O variável por unidade não muda.`,`${fmt(F)} ÷ ${fi(q2)}`,u2,2,`${F} ÷ ${q2} =`)]};},
+G3(){const it=pick(ITC);return{tipo:"G3",q:`No levantamento de dados, para onde vai: <b>${it[0]}</b>?`,choices:CENT,ans:it[1],steps:[step(`${CENT[it[1]]}. ${it[2]} Produtivo e apoio têm gastos identificados. Os gerais não são identificados e vão por rateio.`,"",null)]};},
+G3c(){return mcq("G3c",pick(LEV));},
+G4(){const ap=shuf(APOIO).slice(0,2),pr=pick(SETORES),a=[R(10,60)*1000,R(10,80)*1000],h=[R(10,30)*10,R(10,30)*10,R(10,30)*10],tot=a[0]+a[1],H=sum(h),tx=tot/H,k=R(0,2),kind=pick(["taxa","setor","setor","dep"]);
+ const dado=`Departamentos de apoio: ${ap[0]} R$ ${fmt(a[0])} e ${ap[1]} R$ ${fmt(a[1])}. Os custos vão para os setores produtivos pelas horas de produção:<div class="scroll"><table class="tbl" style="max-width:420px"><tr><th>Setor produtivo</th><th class="n">Horas</th></tr>${pr.map((s,i)=>`<tr><td>${s}</td><td class="n">${h[i]}</td></tr>`).join("")}</table></div>`;
+ const base=[step("Some o que vai ser rateado.",`${fmt(a[0])} + ${fmt(a[1])}`,tot,2),step("Some a base.",h.join(" + "),H,0),step("Valor por hora = total ÷ horas.",`${fmt(tot)} ÷ ${H}`,r2(tx),2,`${tot} ÷ ${H} =`)];
+ if(kind==="taxa")return{tipo:"G4",q:dado+"Qual é o valor por hora?",ans:r2(tx),alt:[tr2(tx)],tol:.006,unit:"R$",steps:base};
+ if(kind==="setor"){const v=r2(h[k]*tot/H),va=r2(h[k]*r2(tx)),vp=r2(r2(h[k]/H*100)/100*tot);
+  return{tipo:"G4",q:dado+`Quanto o setor <b>${pr[k]}</b> recebe no total?`,ans:v,alt:[va,vp],tol:.015,unit:"R$",steps:[...base,step(`${pr[k]} recebe as suas horas × valor por hora. Faça a conta inteira, sem arredondar o valor por hora, para o total fechar. Com o valor por hora arredondado dá ${fmt(va)}, que também conta como certo.`,`${h[k]} × ${fmt(tot)} ÷ ${H}`,v,2,`${h[k]} × ${tot} ÷ ${H} =`)]};}
+ const j=R(0,1),v=r2(h[k]*a[j]/H);
+ return{tipo:"G4",q:dado+`Quanto do custo de <b>${ap[j]}</b> vai para o setor <b>${pr[k]}</b>?`,ans:v,alt:[r2(h[k]*r2(a[j]/H)),r2(r2(h[k]/H*100)/100*a[j])],tol:.015,unit:"R$",steps:[step("Some a base.",h.join(" + "),H,0),step(`Valor por hora só de ${ap[j]}.`,`${fmt(a[j])} ÷ ${H}`,r2(a[j]/H),2,`${a[j]} ÷ ${H} =`),step(`${pr[k]} recebe as suas horas × esse valor. Faça a conta inteira.`,`${h[k]} × ${fmt(a[j])} ÷ ${H}`,v,2,`${h[k]} × ${a[j]} ÷ ${H} =`)]};},
+G4b(){const it=pick(ITB);return{tipo:"G4b",q:`Qual base de rateio combina melhor com: <b>${it[0]}</b>?`,choices:BASES,ans:it[1],steps:[step(`${BASES[it[1]]}. ${it[2]} A melhor base é a mais próxima da causa do gasto.`,"",null)]};},
+G5(){let p,cv,dv,CF,DF,Q,V,lv;
+ do{p=R(8,40)*5;cv=Math.round(p*R(30,50)/100);dv=R(2,8);CF=R(10,40)*1000;DF=R(5,15)*1000;Q=pick([500,800,1000,1250,2000,2500]);V=Math.round(Q*R(55,95)/1000)*10;lv=V*(p-cv-dv)-CF-DF;}while(V>=Q||V<=0||lv<=0);
+ const fu=CF/Q,cu=r2(cv+fu),mcu=p-cv-dv,mct=mcu*V,lb=r2((p-cu)*V),la=r2(lb-dv*V-DF),dif=r2((Q-V)*fu),k=pick(["var","abs","dif"]);
+ const q=`Preço R$ ${fmt(p)}. Custo variável R$ ${fmt(cv)} por unidade. Custos fixos de produção R$ ${fmt(CF)}. Despesas variáveis R$ ${fmt(dv)} por unidade vendida e despesas fixas R$ ${fmt(DF)}. Produziu ${fi(Q)} e vendeu ${fi(V)} unidades. Qual é ${{var:"o lucro pelo <b>custeio variável</b>",abs:"o lucro pelo <b>custeio por absorção</b>",dif:"a <b>diferença</b> entre o lucro por absorção e o lucro pelo variável"}[k]}?`;
+ const sFu=step("Fixo de produção por unidade = custos fixos ÷ unidades produzidas.",`${fmt(CF)} ÷ ${fi(Q)}`,fu,2,`${CF} ÷ ${Q} =`);
+ const st={var:[step("MC unitária = preço − custo variável − despesa variável.",`${fmt(p)} − ${fmt(cv)} − ${fmt(dv)}`,mcu,2),step("MC total = MC unitária × unidades vendidas.",`${fmt(mcu)} × ${fi(V)}`,mct,2,`${mcu} × ${V} =`),step("No custeio variável, os fixos de produção e as despesas fixas vão inteiros para o resultado.",`${fmt(mct)} − ${fmt(CF)} − ${fmt(DF)}`,lv,2)],
+  abs:[sFu,step("Custo unitário por absorção = variável + fixo por unidade.",`${fmt(cv)} + ${fmt(fu)}`,cu,2),step("Lucro bruto = (preço − custo unitário) × vendidas.",`(${fmt(p)} − ${fmt(cu)}) × ${fi(V)}`,lb,2),step("Lucro = lucro bruto − despesas variáveis × vendidas − despesas fixas.",`${fmt(lb)} − ${fmt(dv)} × ${fi(V)} − ${fmt(DF)}`,la,2)],
+  dif:[sFu,step("Unidades que ficaram no estoque = produzidas − vendidas.",`${fi(Q)} − ${fi(V)}`,Q-V,0),step("Fixo guardado no estoque = estoque × fixo por unidade. É quanto a absorção mostra a mais.",`${fi(Q-V)} × ${fmt(fu)}`,dif,2)]}[k];
+ return{tipo:"G5",q,ans:{var:lv,abs:la,dif}[k],tol:.011,unit:"R$",steps:st};},
+G5c(){return mcq("G5c",pick(MET));},
+G6(){const k=pick(["certo","errado","ipi","fixo","caso2"]);
+ if(k==="certo"||k==="errado"){const c=R(500,5000)/100,s=R(2500,3600)/100,l=pick([10,15,20,25]);
+  if(k==="certo"){const d=r4(1-(s+l)/100),P=r2(c/d),lu=r2(P-c-P*s/100);
+   return{tipo:"G6",q:`O custo do produto é R$ ${fmt(c)}. Os gastos sobre o preço, entre tributos, comissão e despesas, somam ${fmt(s)}%. O dono quer ${l}% de lucro <b>sobre o preço</b>. Qual é o preço de venda?`,ans:P,alt:[tr2(c/d)],tol:.011,unit:"R$",
+    steps:[step("O lucro em % do preço entra no divisor, junto com os gastos.",`1 − (${fmt(s)}% + ${l}%)`,d,4,`1 − ${key((s+l)/100)} =`),step("Preço = custo ÷ divisor.",`${fmt(c)} ÷ ${fmt(d,4)}`,P,2,`${key(c)} ÷ ${key(d)} =`),step(`Conferência: preço − custo − gastos = ${fmt(lu)}, que é ${fmt(lu/P*100)}% do preço.`,"",null)]};}
+  const de=r4(1-s/100),pe=r2(c*(1+l/100)/de),g=r2(pe*s/100),lu=r2(pe-c-g),lr=r2(lu/pe*100),ex=(1-s/100)*l/(1+l/100)*100;
+  return{tipo:"G6",q:`O custo é R$ ${fmt(c)} e os gastos sobre o preço somam ${fmt(s)}%. Para ter ${l}% de lucro, alguém calculou: custo × ${fmt(1+l/100)} ÷ ${fmt(de,4)}. Quanto de lucro, em % do preço, esse preço deixa de verdade?`,ans:lr,alt:[r2(ex)],tol:.06,unit:"%",
+   steps:[step("Preço do jeito errado.",`${fmt(c)} × ${fmt(1+l/100)} ÷ ${fmt(de,4)}`,pe,2,`${key(c)} × ${key(1+l/100)} ÷ ${key(de)} =`),step("Gastos sobre esse preço.",`${fmt(pe)} × ${fmt(s)}%`,g,2),step("Lucro que sobra = preço − custo − gastos.",`${fmt(pe)} − ${fmt(c)} − ${fmt(g)}`,lu,2),step(`Em % do preço. Fica abaixo de ${l}% porque o lucro foi calculado sobre o custo. Para sobrar ${l}% do preço, o lucro tem que entrar no divisor.`,`${fmt(lu)} ÷ ${fmt(pe)} × 100`,lr,2)]};}
+ if(k==="ipi"){const n=pick([100,200,250,400,500,800,1000]),V=R(20,200)*100,i=pick([5,10,10,15]),ipi=r2(V*i/100),t=r2(V+ipi),u=r2(t/n);
+  return{tipo:"G6",q:`Uma loja do comércio comprou ${fi(n)} peças por R$ ${fmt(V)}, mais IPI de ${i}%. O comércio não recupera o IPI. Qual é o custo de cada peça?`,ans:u,alt:[tr2(t/n)],tol:.006,unit:"R$",steps:[step("IPI = valor × percentual.",`${fmt(V)} × ${i}%`,ipi,2),step("O IPI não se recupera, então é custo. Custo total = valor + IPI.",`${fmt(V)} + ${fmt(ipi)}`,t,2),step("Custo por peça = total ÷ quantidade.",`${fmt(t)} ÷ ${fi(n)}`,u,2,`${key(t)} ÷ ${n} =`)]};}
+ if(k==="fixo"){const F=R(3,40)*1000,Rv=R(50,400)*1000,v=r2(F/Rv*100);
+  return{tipo:"G6",q:`Os gastos fixos do mês somam R$ ${fmt(F)} e o faturamento do mês foi R$ ${fmt(Rv)}. Qual percentual de gastos fixos entra no mark-up?`,ans:v,alt:[tr2(F/Rv*100)],tol:.011,unit:"%",steps:[step("Fixos em % = gastos fixos ÷ faturamento × 100. Exemplo de aula: 12.000 ÷ 120.000 = 10%.",`${fmt(F)} ÷ ${fmt(Rv)} × 100`,v,2,`${F} ÷ ${Rv} × 100 =`)]};}
+ let a,b,ic,co,fr,df,l,S,d;do{a=R(100,500);b=R(50,250);ic=pick([7,12,17]);co=pick([2,2.5,3,3.5,4,5]);fr=R(2,8);df=R(8,15);l=R(10,20);S=r2(ic+9.25+co+fr+df+l);d=r4(1-S/100);}while(d<.3);
+ const c=a+b,P=r2(c/d);
+ return{tipo:"G6",q:`Custo por unidade: matéria-prima R$ ${fmt(a)} e mão de obra R$ ${fmt(b)}. Percentuais sobre o preço: ICMS ${ic}%, PIS/COFINS 9,25%, comissão ${fp(co)}%, frete ${fr}%, despesas fixas ${df}% e lucro ${l}%. Qual é o preço de venda?`,ans:P,alt:[tr2(c/d)],tol:.011,unit:"R$",
+  steps:[step("Custo = matéria-prima + mão de obra.",`${fmt(a)} + ${fmt(b)}`,c,2),step("Some todos os percentuais sobre o preço.",`${ic}% + 9,25% + ${fp(co)}% + ${fr}% + ${df}% + ${l}%`,S,2),step("Divisor = 1 − soma.",`1 − ${fmt(S)}%`,d,4,`1 − ${key(S/100)} =`),step("Preço = custo ÷ divisor. Se cortar na 2ª casa em vez de arredondar, também conta como certo.",`${fmt(c)} ÷ ${fmt(d,4)}`,P,2,`${c} ÷ ${key(d)} =`)]};},
+G7(){let C,e,s,g,c,l,a,dLR,dLP,dS;
+ do{C=R(10,80)*10;e=pick([7,12,12,12]);s=pick([17,17,12]);g=R(8,15);c=R(2,5);l=R(10,25);a=R(6,14);dLR=r4(1-(s+9.25+g+c+l)/100);dLP=r4(1-(s+3.65+g+c+l)/100);dS=r4(1-(a+g+c+l)/100);}while(dLR<.25);
+ const ie=r2(C*e/100),pc=r2(C*.0925),cLR=r2(C-ie-pc),cLP=r2(C-ie),pLR=r2(cLR/dLR),pLP=r2(cLP/dLP),pS=r2(C/dS),k=pick(["LR","LP","S","menor"]);
+ if(k==="menor"&&new Set([pLR,pLP,pS]).size<3)return GEN.G7();
+ const q=`Seu João compra uma mercadoria por R$ ${fmt(C)}, sem IPI. ICMS de ${e}% na entrada e ${s}% na saída. Gasto operacional ${g}%, comissão ${c}% e lucro desejado ${l}%, tudo sobre o preço. No Simples, a alíquota é ${a}%. `;
+ const stLR=[step("O Lucro Real recupera o ICMS da compra.",`${fmt(C)} × ${e}%`,ie,2),step("E recupera o PIS/COFINS de 9,25%, que é não cumulativo.",`${fmt(C)} × 9,25%`,pc,2),step("Custo líquido = compra − créditos.",`${fmt(C)} − ${fmt(ie)} − ${fmt(pc)}`,cLR,2),step("Na venda, paga ICMS e 9,25% de PIS/COFINS. Divisor = 1 − soma.",`1 − (${s}% + 9,25% + ${g}% + ${c}% + ${l}%)`,dLR,4),step("Preço = custo líquido ÷ divisor.",`${fmt(cLR)} ÷ ${fmt(dLR,4)}`,pLR,2,`${key(cLR)} ÷ ${key(dLR)} =`)];
+ const stLP=[step("O Lucro Presumido recupera só o ICMS da compra.",`${fmt(C)} × ${e}%`,ie,2),step("Custo líquido = compra − ICMS. O PIS/COFINS é cumulativo e não gera crédito.",`${fmt(C)} − ${fmt(ie)}`,cLP,2),step("Na venda, paga ICMS e 3,65% de PIS/COFINS. Divisor = 1 − soma.",`1 − (${s}% + 3,65% + ${g}% + ${c}% + ${l}%)`,dLP,4),step("Preço = custo líquido ÷ divisor.",`${fmt(cLP)} ÷ ${fmt(dLP,4)}`,pLP,2,`${key(cLP)} ÷ ${key(dLP)} =`)];
+ const stS=[step("O Simples não recupera nada: o custo é o valor cheio da nota.","Custo",C,2),step(`Na venda, paga a guia única de ${a}%. Divisor = 1 − soma.`,`1 − (${a}% + ${g}% + ${c}% + ${l}%)`,dS,4),step("Preço = custo ÷ divisor.",`${fmt(C)} ÷ ${fmt(dS,4)}`,pS,2,`${C} ÷ ${key(dS)} =`)];
+ if(k==="LR")return{tipo:"G7",q:q+"Qual é o preço no <b>Lucro Real</b>?",ans:pLR,alt:[r2(C*(1-e/100-.0925)/dLR),tr2(cLR/dLR)],tol:.02,unit:"R$",steps:stLR};
+ if(k==="LP")return{tipo:"G7",q:q+"Qual é o preço no <b>Lucro Presumido</b>?",ans:pLP,alt:[tr2(cLP/dLP)],tol:.02,unit:"R$",steps:stLP};
+ if(k==="S")return{tipo:"G7",q:q+"Qual é o preço no <b>Simples Nacional</b>?",ans:pS,alt:[tr2(C/dS)],tol:.02,unit:"R$",steps:stS};
+ const P=[pLR,pLP,pS],nm=["Lucro Real","Lucro Presumido","Simples Nacional"],m=P.indexOf(Math.min(...P));
+ return{tipo:"G7",q:q+"Em qual regime o preço fica menor?",choices:nm,ans:m,steps:[step(`Lucro Real: custo líquido ${fmt(cLR)} ÷ divisor ${fmt(dLR,4)}.`,"Preço",pLR,2),step(`Lucro Presumido: custo líquido ${fmt(cLP)} ÷ divisor ${fmt(dLP,4)}.`,"Preço",pLP,2),step(`Simples: custo cheio ${fmt(C)} ÷ divisor ${fmt(dS,4)}.`,"Preço",pS,2),step(`O menor preço é o do ${nm[m]}.`,"",null)]};},
+G7a(){const an=pick(["I","II"]),T=ANX[an],f=R(1,4),lo=T[f-1][0],hi=T[f][0],rb=R(lo/10000+1,hi/10000)*10000,nom=T[f][1],pd=T[f][2],bruto=r2(rb*nom/100),liq=r2(bruto-pd),ef=r2(liq/rb*100),tab=Math.random()<.5;
+ const tabela=`<div class="scroll"><table class="tbl" style="max-width:560px"><tr><th>Faixa</th><th class="n">Receita em 12 meses, até</th><th class="n">Alíquota nominal</th><th class="n">Parcela a deduzir</th></tr>${T.map((r,i)=>`<tr><td>${i+1}ª</td><td class="n">${fmt(r[0])}</td><td class="n">${fp(r[1])}%</td><td class="n">${fmt(r[2])}</td></tr>`).join("")}</table></div>`;
+ return{tipo:"G7a",q:`Uma ${an==="I"?"loja do comércio, no Anexo I":"indústria, no Anexo II"} do Simples, faturou R$ ${fmt(rb)} nos últimos 12 meses. ${tab?"Tabela do anexo:"+tabela:`Ela está na ${f+1}ª faixa: alíquota nominal de ${fp(nom)}% e parcela a deduzir de R$ ${fmt(pd)}. `}Qual é a alíquota efetiva?`,ans:ef,alt:[tr2(liq/rb*100),r2((rb*nom/100-pd)/rb*100)],tol:.011,unit:"%",
+  steps:[...(tab?[step(`Ache a faixa: R$ ${fmt(rb)} fica acima de ${fmt(lo)} e até ${fmt(hi)}. É a ${f+1}ª faixa.`,"",null)]:[]),step("Receita dos 12 meses × alíquota nominal.",`${fmt(rb)} × ${fp(nom)}%`,bruto,2,`${rb} × ${key(nom/100)} =`),step("Tire a parcela a deduzir.",`${fmt(bruto)} − ${fmt(pd)}`,liq,2),step("Divida pela receita dos 12 meses e multiplique por 100.",`${fmt(liq)} ÷ ${fmt(rb)} × 100`,ef,2,`${key(liq)} ÷ ${rb} × 100 =`)]};},
+G7c(){return mcq("G7c",pick(REG));},
+G8(){const k=pick(["mc","dre","dre","ped","ped"]);
+ if(k==="mc"){const Rv=R(50,500)*1000,dvp=R(15,32),cpp=R(35,55),dv=r2(Rv*dvp/100),cp=r2(Rv*cpp/100),mc=r2(Rv-dv-cp),pc=Math.random()<.5;
+  return{tipo:"G8",q:`DRE do mês: receita bruta R$ ${fmt(Rv)}; tributos, frete e comissão R$ ${fmt(dv)}; custo variável dos produtos vendidos R$ ${fmt(cp)}. Qual é a margem de contribuição ${pc?"em %":"em reais"}?`,ans:pc?r2(mc/Rv*100):mc,tol:.011,unit:pc?"%":"R$",
+   steps:[step("MC = receita − despesas variáveis − custo variável.",`${fmt(Rv)} − ${fmt(dv)} − ${fmt(cp)}`,mc,2),...(pc?[step("MC % = MC ÷ receita × 100.",`${fmt(mc)} ÷ ${fmt(Rv)} × 100`,r2(mc/Rv*100),2)]:[])]};}
+ if(k==="dre"){const it=pick([["garrafas térmicas",40,120],["cadeiras",80,300],["mochilas",60,200],["jaquetas",90,350]]),n=R(10,80)*10,p=R(it[1],it[2]),i=pick([4,6,7.5,8,10,12]),cu=r2(p*R(35,55)/100),RB=n*p,im=r2(RB*i/100),RL=r2(RB-im),CMV=r2(n*cu),LB=r2(RL-CMV),de=r2(RB*R(10,22)/100),LO=r2(LB-de),a=pick(["RL","LB","LO","LO"]);
+  const st=[step("Receita bruta = quantidade × preço.",`${fi(n)} × ${fmt(p)}`,RB,2),step("Impostos = receita bruta × %.",`${fmt(RB)} × ${fp(i)}%`,im,2),step("Receita líquida = receita bruta − impostos.",`${fmt(RB)} − ${fmt(im)}`,RL,2)];
+  if(a!=="RL")st.push(step("CMV = quantidade vendida × custo unitário.",`${fi(n)} × ${fmt(cu)}`,CMV,2),step("Lucro bruto = receita líquida − CMV.",`${fmt(RL)} − ${fmt(CMV)}`,LB,2));
+  if(a==="LO")st.push(step("Lucro operacional = lucro bruto − despesas operacionais.",`${fmt(LB)} − ${fmt(de)}`,LO,2));
+  return{tipo:"G8",q:`Uma loja vendeu ${fi(n)} ${it[0]} a R$ ${fmt(p)} cada. Impostos sobre a venda de ${fp(i)}%. Cada unidade custou R$ ${fmt(cu)} para a loja. Despesas operacionais de R$ ${fmt(de)}. Qual é ${{RL:"a <b>receita líquida</b>",LB:"o <b>lucro bruto</b>",LO:"o <b>lucro operacional</b>"}[a]}?`,ans:{RL,LB,LO}[a],tol:.011,unit:"R$",steps:st};}
+ let p,cv,d,fu,pe,pos;
+ do{p=R(10,30)*5;cv=Math.round(p*R(35,50)/100);d=R(5,12);fu=Math.round(p*R(15,25)/100);pos=Math.random()<.75;const lo=cv/(1-d/100),hi=(cv+fu)/(1-d/100);pe=pos?Math.floor(lo)+R(1,Math.max(1,Math.floor(hi)-Math.floor(lo)-1)):Math.floor(lo)-R(1,4);}
+ while(pe<=0||pe>=p||(pos?!(pe*(1-d/100)>cv+.5&&pe*(1-d/100)<cv+fu-.5):!(pe*(1-d/100)<cv-.5)));
+ const Q=R(5,30)*100,dvu=r2(pe*d/100),mcu=r2(pe-cv-dvu),ap=r2(mcu-fu),ef=r2(mcu*Q),num=Math.random()<.5;
+ const st=[step("DVV por unidade = preço do pedido × %.",`${fmt(pe)} × ${d}%`,dvu,2),step("MC unitária do pedido = preço − custo variável − DVV.",`${fmt(pe)} − ${fmt(cv)} − ${fmt(dvu)}`,mcu,2),step(`O fixo rateado não entra, porque existe com ou sem o pedido. Com ele, daria ${fmt(ap)} por unidade${ap<0&&mcu>0?", um prejuízo só aparente":""}.`,"",null),step("Efeito no lucro = MC unitária × quantidade.",`${fmt(mcu)} × ${fi(Q)}`,ef,2),step(mcu>0?"MC positiva: aceitar. O pedido ajuda a pagar fixos que já existem.":"MC negativa: recusar. Cada unidade vendida tira dinheiro da empresa.","",null)];
+ const q=`A fábrica tem capacidade ociosa e os custos fixos não mudam com o pedido. Preço normal R$ ${fmt(p)}. Custo variável R$ ${fmt(cv)} por unidade. Despesas variáveis de venda de ${d}% do preço. Custo fixo rateado de R$ ${fmt(fu)} por unidade. Um cliente quer ${fi(Q)} unidades a R$ ${fmt(pe)} cada. `;
+ if(num)return{tipo:"G8",q:q+"Quanto esse pedido muda o lucro do mês? Se diminuir, responda com sinal de menos.",ans:ef,tol:.011,unit:"R$",steps:st};
+ return{tipo:"G8",q:q+"O que fazer?",choices:["Aceitar o pedido","Recusar o pedido"],ans:mcu>0?0:1,steps:st};},
+G9(){let mcu,h,dem,mh,ord,last,need,cutU,av;const L=["A","B","C","D"];
+ do{mcu=L.map(()=>R(50,95)*10);h=L.map(()=>R(8,24)/2);dem=L.map(()=>R(10,40)*100);mh=mcu.map((m,i)=>m/h[i]);ord=[0,1,2,3].sort((x,y)=>mh[y]-mh[x]);last=ord[3];need=sum(dem.map((d,i)=>d*h[i]));cutU=R(20,Math.floor(dem[last]*.8/10))*10;av=need-cutU*h[last];}
+ while(new Set(mh.map(v=>v.toFixed(2))).size<4||cutU>=dem[last]);
+ const k=pick(["cut","horas","ordem","mc","unid"]),mcT=sum(L.map((x,i)=>(i===last?dem[i]-cutU:dem[i])*mcu[i])),right=ord.map(i=>L[i]).join(", ");
+ const tabela=`<div class="scroll"><table class="tbl" style="max-width:560px"><tr><th>Produto</th><th class="n">MC unitária</th><th class="n">Horas por unidade</th><th class="n">Demanda</th></tr>${L.map((x,i)=>`<tr><td>${x}</td><td class="n">${fmt(mcu[i])}</td><td class="n">${fp(h[i])}</td><td class="n">${fi(dem[i])}</td></tr>`).join("")}</table></div>`;
+ const q=`${tabela}A empresa tem só ${fi(av)} horas de máquina no mês. `;
+ const sMH=L.map((x,i)=>step(`MC por hora de ${x} = MC unitária ÷ horas.`,`${fmt(mcu[i])} ÷ ${fp(h[i])}`,r2(mh[i]),2)),sOrd=step(`Ordem pela MC por hora: ${right}.`,"",null),
+  sNeed=step("Horas necessárias = demanda × horas por unidade, somado.",L.map((x,i)=>`${fi(dem[i])} × ${fp(h[i])}`).join(" + "),need,0),sCut=step("Horas a cortar = necessárias − disponíveis.",`${fi(need)} − ${fi(av)}`,need-av,0),
+  sU=step(`Corte tudo no último da fila, o ${L[last]}. Unidades a menos = horas a cortar ÷ horas por unidade.`,`${fi(need-av)} ÷ ${fp(h[last])}`,cutU,0),sProd=step(`Produza ${fi(dem[last]-cutU)} unidades de ${L[last]} e a demanda inteira dos outros.`,`${fi(dem[last])} − ${fi(cutU)}`,dem[last]-cutU,0),
+  sMC=step("MC total = unidades × MC unitária de cada produto, somado.",ord.map(i=>`${fi(i===last?dem[i]-cutU:dem[i])} × ${fmt(mcu[i])}`).join(" + "),mcT,2);
+ if(k==="horas")return{tipo:"G9",q:q+"Quantas horas é preciso cortar?",ans:need-av,tol:0,dec:0,unit:"",steps:[sNeed,sCut]};
+ if(k==="unid")return{tipo:"G9",q:q+"Priorizando pela MC por hora, quantas unidades do último produto da fila cabem nas horas que sobram?",ans:dem[last]-cutU,tol:0,dec:0,unit:"",steps:[...sMH,sOrd,sNeed,sCut,sU,sProd]};
+ if(k==="mc")return{tipo:"G9",q:q+"Qual é a margem de contribuição total do mix ideal?",ans:mcT,tol:.011,unit:"R$",steps:[...sMH,sOrd,sNeed,sCut,sU,sProd,sMC]};
+ if(k==="cut")return{tipo:"G9",q:q+"Qual produto deve ter a produção cortada?",choices:L.map(x=>"Produto "+x),ans:last,steps:[...sMH,sOrd,sNeed,sCut,sU]};
+ const byU=[0,1,2,3].sort((x,y)=>mcu[y]-mcu[x]||x-y).map(i=>L[i]).join(", "),byH=[0,1,2,3].sort((x,y)=>h[x]-h[y]||x-y).map(i=>L[i]).join(", "),rev=[...ord].reverse().map(i=>L[i]).join(", ");
+ let ops=[...new Set([right,byU,byH,rev,"A, B, C, D"])];while(ops.length<4)ops=[...new Set([...ops,shuf(L).join(", ")])];
+ ops=shuf([right,...ops.filter(o=>o!==right).slice(0,3)]);
+ return{tipo:"G9",q:q+"Em que ordem a produção deve ser priorizada?",choices:ops,ans:ops.indexOf(right),steps:[...sMH,sOrd]};},
+G10(){const p=R(10,60),cv=Math.round(p*R(40,75)/100),mcu=p-cv,F=R(50,300)*1000,k=pick(["pec","pecr","pee","pef","ms","luc"]);
+ const Lm=R(10,100)*1000,D=R(5,40)*1000,Dv=R(0,40)*1000,Vq=Math.round(F/mcu*R(70,160)/1000)*10,X=Math.round(F/mcu*R(80,180)/10000)*100;
+ const base=`Preço R$ ${fmt(p)} por kg. Custo variável R$ ${fmt(cv)} por kg. Custos e despesas fixos de R$ ${fmt(F)} no mês. `;
+ const s1=step("MC unitária = preço − custo variável.",`${fmt(p)} − ${fmt(cv)}`,mcu,2);
+ const un=(num,txt)=>{const v=num/mcu;return{v,st:step(txt,`${fmt(num)} ÷ ${fmt(mcu)}`,r2(v),2,`${num} ÷ ${mcu} =`)};};
+ const alts=v=>[Math.ceil(v-1e-9),Math.round(v)];
+ if(k==="pec"){const u=un(F,"PE contábil = fixos ÷ MC unitária. Lucro zero.");return{tipo:"G10",q:base+"Qual é o ponto de equilíbrio contábil em kg?",ans:r2(u.v),alt:alts(u.v),tol:.011,unit:"",steps:[s1,u.st]};}
+ if(k==="pecr"){const u=un(F,"PE contábil em kg = fixos ÷ MC unitária."),v=r2(F/mcu*p);return{tipo:"G10",q:base+"Qual é o ponto de equilíbrio contábil em reais?",ans:v,alt:[Math.ceil(u.v-1e-9)*p,Math.round(u.v)*p,r2(F/r4(mcu/p))],tol:Math.max(.011,v*.0003),unit:"R$",steps:[s1,u.st,step("Em reais = kg × preço. Ou direto: fixos ÷ MC %. Se arredondar o kg antes, a diferença de poucos reais também conta como certa.",`${fmt(F/mcu)} × ${fmt(p)}`,v,2,`${F} ÷ ${mcu} × ${p} =`)]};}
+ if(k==="pee"){const u=un(F+Lm,"PE econômico = (fixos + lucro mínimo) ÷ MC unitária.");return{tipo:"G10",q:base+`Os sócios querem um lucro mínimo de R$ ${fmt(Lm)}. Qual é o ponto de equilíbrio econômico em kg?`,ans:r2(u.v),alt:alts(u.v),tol:.011,unit:"",steps:[s1,step("Some fixos e lucro mínimo.",`${fmt(F)} + ${fmt(Lm)}`,F+Lm,2),u.st]};}
+ if(k==="pef"){const n=F-D+Dv,u=un(n,"PE financeiro = (fixos − depreciação + dívidas) ÷ MC unitária.");return{tipo:"G10",q:base+`Dos fixos, R$ ${fmt(D)} são depreciação. Há R$ ${fmt(Dv)} de dívidas a pagar no mês. Qual é o ponto de equilíbrio financeiro em kg?`,ans:r2(u.v),alt:alts(u.v),tol:.011,unit:"",steps:[s1,step("Tire a depreciação, que não sai do caixa, e some as dívidas, que saem.",`${fmt(F)} − ${fmt(D)} + ${fmt(Dv)}`,n,2),u.st]};}
+ if(k==="ms"){const pe=F/mcu,v=r2(Vq-pe);return{tipo:"G10",q:base+`A empresa vende ${fi(Vq)} kg por mês. Qual é a margem de segurança em kg?`,ans:v,alt:[Vq-Math.ceil(pe-1e-9),Vq-Math.round(pe)],tol:.011,unit:"",steps:[s1,step("PE contábil = fixos ÷ MC unitária.",`${fmt(F)} ÷ ${fmt(mcu)}`,r2(pe),2,`${F} ÷ ${mcu} =`),step(`Margem de segurança = vendas atuais − PE. ${v<0?"Negativa: a empresa está abaixo do equilíbrio, com prejuízo.":"É quanto as vendas podem cair antes do prejuízo."}`,`${fi(Vq)} − ${fmt(pe)}`,v,2)]};}
+ const v=X*mcu-F;return{tipo:"G10",q:base+`Qual é o lucro se vender ${fi(X)} kg? Se der prejuízo, responda com sinal de menos.`,ans:v,tol:.011,unit:"R$",steps:[s1,step("MC total = kg vendidos × MC unitária.",`${fi(X)} × ${fmt(mcu)}`,X*mcu,2),step(`Lucro = MC total − fixos.${v<0?" Negativo: ficou abaixo do equilíbrio.":""}`,`${fmt(X*mcu)} − ${fmt(F)}`,v,2)]};},
+G11(){const k=pick(["ficha","ficha","vq","vp","vt","fav","quem"]);
+ if(k==="ficha"){const Q=R(5,50),UV=R(40,160)/2,UF=R(4,20)/2,UT=UV+UF,CT=r2(UT*Q),UV2=UV+R(1,12)/2,UT2=UV2+UF,CT2=r2(UT2*Q),a=pick(["CT","CT2","dev"]);
+  const st=[step("UT = UV + UF.",`${fmt(UV)} + ${fmt(UF)}`,UT,2),step("CT = UT × Q.",`${fmt(UT)} × ${Q}`,CT,2)];
+  if(a!=="CT")st.push(step("Novo UT = novo UV + UF.",`${fmt(UV2)} + ${fmt(UF)}`,UT2,2),step("Novo CT = novo UT × Q.",`${fmt(UT2)} × ${Q}`,CT2,2));
+  if(a==="dev")st.push(step("Desvio = real − padrão. Positivo: desfavorável, o custo subiu.",`${fmt(CT2)} − ${fmt(CT)}`,r2(CT2-CT),2));
+  return{tipo:"G11",q:`Ficha de custo do produto: ${Q} peças, UV R$ ${fmt(UV)} e UF R$ ${fmt(UF)}. ${a==="CT"?"Qual é o CT?":`Depois, o custo variável unitário passou para R$ ${fmt(UV2)}. ${a==="CT2"?"Qual é o novo CT?":"Qual é o desvio total, em reais?"}`}`,ans:{CT,CT2,dev:r2(CT2-CT)}[a],tol:.011,unit:"R$",steps:st};}
+ let N,qp,pp,QP,Qr,pr;do{N=R(10,50)*100;qp=R(10,40)/10;pp=R(200,900)/100;QP=Math.round(N*qp);Qr=Math.round(QP*(1+R(-8,20)/100));pr=r2(pp*(1+R(-6,15)/100));}while(Qr===QP||pr===pp);
+ const VQ=r2((Qr-QP)*pp),VP=r2((pr-pp)*Qr),VT=r2(VQ+VP);
+ const q=`Para produzir ${fi(N)} unidades, o padrão era ${fp(qp)} kg de matéria-prima por unidade, a R$ ${fmt(pp)} o kg. No real, a fábrica consumiu ${fi(Qr)} kg e pagou R$ ${fmt(pr)} o kg. `;
+ const s0=step("Quantidade padrão total = unidades × kg por unidade.",`${fi(N)} × ${fp(qp)}`,QP,0),sQ=step("Variação de quantidade = (kg real − kg padrão) × preço padrão. Responde a produção.",`(${fi(Qr)} − ${fi(QP)}) × ${fmt(pp)}`,VQ,2),
+  sP=step("Variação de preço = (preço real − preço padrão) × kg real. Responde o setor de compras.",`(${fmt(pr)} − ${fmt(pp)}) × ${fi(Qr)}`,VP,2),sT=step("Desvio total = variação de quantidade + variação de preço. Positivo: desfavorável, o real custou mais que o padrão.",`${fmt(VQ)} + ${fmt(VP)}`,VT,2);
+ const neg=" Se for favorável, o valor sai negativo: responda com sinal de menos.";
+ if(k==="vq")return{tipo:"G11",q:q+"Qual é a variação de quantidade?"+neg,ans:VQ,tol:.011,unit:"R$",steps:[s0,sQ]};
+ if(k==="vp")return{tipo:"G11",q:q+"Qual é a variação de preço?"+neg,ans:VP,tol:.011,unit:"R$",steps:[sP]};
+ if(k==="fav"){const isQ=Math.random()<.5,v=isQ?VQ:VP;return{tipo:"G11",q:q+`A variação de <b>${isQ?"quantidade":"preço"}</b> é favorável ou desfavorável?`,choices:["Favorável","Desfavorável"],ans:v>0?1:0,steps:[...(isQ?[s0,sQ]:[sP]),step(v>0?`Positiva: desfavorável. ${isQ?"Usou mais material que o padrão.":"Pagou mais caro que o padrão."}`:`Negativa: favorável. ${isQ?"Usou menos material que o padrão.":"Pagou mais barato que o padrão."}`,"",null)]};}
+ if(k==="quem"&&VQ>0&&VP>0&&VQ!==VP)return{tipo:"G11",q:q+"O desvio total foi desfavorável. Quem responde pela maior parte dele?",choices:["A produção","O setor de compras"],ans:VQ>VP?0:1,steps:[s0,sQ,sP,step(`A maior é a variação de ${VQ>VP?"quantidade, da produção: usou material demais.":"preço, de compras: comprou caro."}`,"",null)]};
+ return{tipo:"G11",q:q+"Qual é o desvio total do material?"+neg,ans:VT,alt:[r2(Qr*pr-QP*pp)],tol:.011,unit:"R$",steps:[s0,sQ,sP,sT]};},
+VF(){if(Math.random()<.65){const s=pick(VFS);return{tipo:"VF",q:`Verdadeiro ou falso? <b>${s[0]}</b>`,choices:["Verdadeiro","Falso"],ans:s[1]?0:1,steps:[step(`${s[1]?"Verdadeiro":"Falso"}. ${s[2]}`,"",null)]};}
+ const inc=Math.random()<.6,pool=shuf(VFS),odd=pool.find(s=>s[1]!==inc),others=pool.filter(s=>s[1]===inc).slice(0,3),ops=shuf([odd,...others]);
+ return{tipo:"VF",q:inc?"Marque a <b>incorreta</b>.":"Marque a <b>correta</b>.",choices:ops.map(s=>s[0]),ans:ops.indexOf(odd),steps:[step(`A ${inc?"incorreta":"correta"} é: “${odd[0]}” ${odd[2]}`,"",null)]};}
+});
+Object.assign(TIPOS,{G1:"Gasto, custo, despesa, investimento",G1c:"Conceitos da apostila",G2:"VD, VI, FD e FI",G2d:"Tipos de despesa",G2n:"Depreciação e fixo por unidade",G3:"Centros de custo",G3c:"Levantamento de dados",G4:"Rateio",G4b:"Base de rateio",G5:"Absorção × variável",G5c:"Métodos de custeio",G6:"Mark-up avançado",G7:"Preço nos três regimes",G7a:"Alíquota efetiva do Simples",G7c:"Regimes tributários",G8:"MC, DRE e pedido especial",G9:"Fator limitante",G10:"Ponto de equilíbrio em kg",G11:"Custo padrão e desvios",VF:"Verdadeiro ou falso"});
+const TL2={G1:13,G1c:13,G2:14,G2d:14,G2n:14,G3:15,G3c:15,G4:16,G4b:16,G5:17,G5c:17,G6:18,G7:19,G7a:19,G7c:19,G8:20,G9:21,G10:22,G11:23,VF:24};
+
+LV.push(
+{n:13,t:"Gasto, custo, despesa e os outros nomes",s:"Investimento, desembolso, perda, desperdício, custo fiscal × gerencial",types:["G1","G1","G1c"],
+ th:`<p><b>Gasto</b> é a palavra geral: qualquer sacrifício de dinheiro para ter um bem ou serviço. Depois ele muda de nome conforme o destino.</p>
+ <div class="scroll"><table><tr><th>Termo</th><th>O que é</th><th>Exemplo</th></tr>
+ <tr><td><b>Custo</b></td><td>gasto da atividade-fim, consumido na produção</td><td>MP usada, mão de obra da fábrica, depreciação da máquina</td></tr>
+ <tr><td><b>Despesa</b></td><td>gasto da atividade-meio, para administrar e vender. Vai direto ao resultado</td><td>comissão, salário do escritório, propaganda</td></tr>
+ <tr><td><b>Investimento</b></td><td>gasto ativado, que fica no ativo</td><td>estoque de MP, máquina</td></tr>
+ <tr><td><b>Desembolso</b></td><td>a saída do dinheiro do caixa. Pode ser antes, durante ou depois do gasto</td><td>pagamento da duplicata</td></tr>
+ <tr><td><b>Perda</b></td><td>involuntária e anormal</td><td>incêndio, falência do cliente</td></tr>
+ <tr><td><b>Desperdício</b></td><td>para Wernke, gasto que não agrega valor para o cliente</td><td>retrabalho</td></tr></table></div>
+ <h3>O mesmo dinheiro muda de nome</h3>
+ <div class="scroll"><table><tr><th>Momento</th><th>Nome</th></tr><tr><td>Compra da MP a prazo: entra no estoque</td><td>Investimento</td></tr><tr><td>Pagamento da duplicata: sai do caixa</td><td>Desembolso</td></tr><tr><td>Uso da MP na fábrica: é consumida</td><td>Custo</td></tr><tr><td>Venda do produto: o custo sai do estoque</td><td>CPV na DRE</td></tr></table></div>
+ <div class="trap"><b>Pegadinha:</b> “compra de matéria-prima a prazo” não é custo. É investimento, porque a MP ainda está no estoque.</div>
+ <h3>Custo fiscal × custo gerencial</h3>
+ <p><b>Fiscal:</b> cumpre as obrigações fiscais. Todos os custos vão para a produção e o estoque e, na venda, viram CPV ou CMV na DRE.<br><b>Gerencial:</b> serve para decidir. Quem usa é o empresário, o gestor, o gerente, para formar preço, cortar produto, aceitar pedido.</p>
+ <div class="simple"><b>Frases do professor:</b> “A finalidade da empresa é dar lucro hoje e no futuro.” “Preço é preço, custo é custo.” E os dados precisam ser <b>fidedignos</b>, refletir a prática real do negócio.</div>`,
+ ex:[["Compra de MP a prazo é custo?","Não. É investimento, porque a MP entra no estoque. Vira custo quando é consumida na produção. O pagamento da duplicata é o desembolso."],["Qual a diferença entre perda e desperdício?","Perda é involuntária e anormal, como um incêndio. Desperdício é um gasto que não agrega valor para o cliente, como o retrabalho."],["Custo fiscal e gerencial: para quem é cada um?","O fiscal é para o fisco: todo custo de produção vai para o estoque e depois para o CPV. O gerencial é para o gestor decidir preço, mix e pedidos."]]},
+{n:14,t:"VD, VI, FD, FI e as despesas",s:"Os quatro tipos de custo do professor, depreciação e os grupos de despesa",types:["G2","G2","G2d","G2n"],
+ th:`<p>Todo custo tem duas classificações ao mesmo tempo: pelo produto, <b>direto</b> ou <b>indireto</b>, e pelo volume, <b>fixo</b> ou <b>variável</b>. Juntas dão quatro tipos.</p>
+ <div class="scroll"><table><tr><th></th><th>Direto: medido por produto</th><th>Indireto: precisa de rateio</th></tr>
+ <tr><td><b>Variável</b></td><td><b>VD</b> · está no produto. MP, embalagem. Controlado pela ficha técnica</td><td><b>VI</b> · está na produção. Material de uso e consumo, EPI</td></tr>
+ <tr><td><b>Fixo</b></td><td><b>FD</b> · está na produção, alocado. MO da linha, depreciação da linha</td><td><b>FI</b> · está no apoio. Refeitório, enfermaria, segurança e medicina do trabalho, laboratório, câmeras</td></tr></table></div>
+ <div class="simple"><b>Comportamento:</b> o fixo total não muda, e o fixo por unidade cai quando se produz mais, porque dilui. O variável total sobe com a produção, e o variável por unidade fica igual. O professor: “os fixos são lentos e os variáveis são rápidos”.</div>
+ <p class="formula">Depreciação mensal = valor da máquina ÷ meses de vida útil</p><p>Exemplo de aula: R$ 100.000 ÷ 72 meses = R$ 1.388,89 por mês, custo fixo direto.</p>
+ <h3>As despesas</h3>
+ <div class="scroll"><table><tr><th>Grupo</th><th>Exemplos</th></tr><tr><td>Administrativas</td><td>RH, contabilidade, diretoria. Normalmente fixas</td></tr><tr><td>De vendas fixas</td><td>propaganda, salário fixo do vendedor</td></tr><tr><td>De vendas variáveis (DVV)</td><td>tributos sobre a venda, comissão, frete, royalties</td></tr><tr><td>Financeiras</td><td>juros de capital de terceiros</td></tr></table></div>
+ <div class="trap"><b>Pegadinhas:</b> “custo variável indireto é o mesmo conceito de material de uso e consumo”: falso, o material é um exemplo de CVI. “Juros recebidos dos clientes são receita com vendas”: falso, são receita financeira. “Despesa financeira é operacional e tributária”: falso. “O RH é ligado às despesas operacionais”: verdadeiro.</div>`,
+ ex:[["Qual a diferença entre VI e FI?","Os dois precisam de rateio. O VI muda com a produção, como o material de consumo e o EPI. O FI fica igual no mês e está no apoio, como refeitório e enfermaria."],["Por que royalties são DVV?","Porque se paga por cada unidade vendida, para usar a marca de outro."],["O que acontece com o custo fixo por unidade quando a produção sobe?","Cai, porque o mesmo fixo total é dividido por mais unidades."]]},
+{n:15,t:"Levantamento de dados e centros de custo",s:"Balancete, 90 dias, Pareto, fichas técnicas, produtivo, apoio e geral",types:["G3","G3","G3c","G3c"],
+ th:`<p>É a primeira pergunta típica da prova: <b>cite os passos para um projeto de custeio industrial</b>.</p>
+ <ol><li><b>Conhecer a empresa:</b> visitar a fábrica, entender o fluxo, os produtos e quem vai usar a informação.</li><li><b>Extrair os dados</b> pelo balancete e pelos controles internos, num período acumulado de <b>90 dias</b>, cuidando a <b>sazonalidade</b>.</li><li><b>Lei de Pareto:</b> cerca de 70% das vendas vêm de 30% dos produtos e de 30% dos clientes. Começar por eles.</li><li><b>Fichas técnicas:</b> para cada produto, consumo × custo unitário de cada material.</li><li><b>Centros de custo:</b> produtivos, apoio e gerais.</li><li><b>Capacidade:</b> ver se a fábrica é intensiva em homem (H) ou em máquina (M). Isso define a base de rateio.</li></ol>
+ <div class="scroll"><table><tr><th>Centro</th><th>O que é</th><th>Exemplo</th><th>Gastos</th></tr><tr><td>Produtivo</td><td>onde se faz o produto</td><td>corte, montagem, embalagem</td><td>identificados</td></tr><tr><td>Apoio</td><td>ajuda a produção sem fazer o produto</td><td>manutenção, segurança do trabalho, empilhadeira</td><td>identificados</td></tr><tr><td>Gerais</td><td>gastos da empresa toda</td><td>água, internet, contador, vigilância</td><td>não identificados, vão por rateio</td></tr></table></div>
+ <div class="simple"><b>Em palavras simples:</b> uma fábrica de sorvetes produz muito menos no inverno. Um mês só engana. Noventa dias mostram melhor a realidade.</div>`,
+ ex:[["Cite os passos de um projeto de custeio industrial.","Conhecer a empresa, extrair os dados do balancete e dos controles internos de 90 dias, aplicar Pareto, montar as fichas técnicas, montar os centros de custo e ver se a capacidade é de homem ou de máquina."],["Qual a diferença entre centro de apoio e gastos gerais?","O apoio ajuda a produção e tem gastos identificados, como a manutenção. Os gerais são da empresa toda e não se sabe quanto cada setor usou, por isso vão por rateio."]]},
+{n:16,t:"Rateio e departamentalização",s:"Total ÷ base, e cada setor recebe a sua parte",types:["G4","G4","G4b"],
+ th:`<p><b>Ratear</b> é dividir com proporcionalidade um gasto que não se consegue identificar por produto ou setor. Os custos de <b>apoio</b> e os <b>gerais</b> vão para os setores <b>produtivos</b>, porque só eles fazem o produto.</p>
+ <p class="formula">Valor por hora = total a ratear ÷ total de horas<br>Setor recebe = horas do setor × valor por hora</p>
+ <h3>Feliz S.A., resolvido</h3>
+ <p>Segurança do trabalho R$ 25.000 + logística interna R$ 50.000 = R$ 75.000. Horas: corte 190, furação 200, embalagem 240 = 630 h. 75.000 ÷ 630 = R$ 119,05 por hora.</p>
+ <div class="scroll"><table><tr><th>Setor</th><th>Horas</th><th>%</th><th>Recebe</th></tr><tr><td>Corte</td><td>190</td><td>30,16%</td><td>22.619,05</td></tr><tr><td>Furação</td><td>200</td><td>31,75%</td><td>23.809,52</td></tr><tr><td>Embalagem</td><td>240</td><td>38,10%</td><td>28.571,43</td></tr><tr><td><b>Total</b></td><td>630</td><td>100%</td><td><b>75.000,00</b></td></tr></table></div>
+ <div class="trap"><b>Truque da prova:</b> faça a conta inteira na calculadora, <span class="kbd">190 × 75000 ÷ 630 =</span>, sem arredondar o valor por hora, e mostre o cálculo do valor por hora. O professor quer ver o raciocínio. Se precisar, ajuste o centavo no último setor para o total fechar.</div>
+ <div class="scroll"><table><tr><th>Base</th><th>Quando usar</th></tr><tr><td>Horas-homem</td><td>fábrica intensiva em pessoas (H): segurança, supervisão</td></tr><tr><td>Horas-máquina</td><td>fábrica intensiva em máquinas (M): manutenção, energia</td></tr><tr><td>Área (m²)</td><td>aluguel, limpeza, vigilância do prédio</td></tr><tr><td>Número de empregados</td><td>refeitório, EPI, treinamentos</td></tr></table></div>
+ <div class="simple"><b>Em palavras simples:</b> o rateio sempre tem algo de arbitrário. Outra base dá outra divisão, e a melhor é a mais próxima da causa do gasto. Por isso é verdadeira a frase “custo fixo indireto e custo variável indireto são de difícil alocação aos produtos”.</div>`,
+ ex:[["Por que os custos de apoio vão para os setores produtivos?","Porque só os produtivos fazem o produto. O apoio existe para ajudar a produção, então o custo dele precisa chegar ao produto passando pelos produtivos."],["Como escolher a base de rateio?","A mais próxima da causa do gasto: horas-homem para gastos ligados às pessoas, horas-máquina para máquinas, área para o prédio, número de empregados para refeitório e EPI."]]},
+{n:17,t:"Métodos de custeio",s:"Absorção × variável, por que o lucro muda, ABC, RKW, UEP e padrão",types:["G5","G5","G5c","G5c"],
+ th:`<div class="scroll"><table><tr><th></th><th>Absorção</th><th>Variável</th></tr><tr><td>O que vai para o produto</td><td>todos os custos de produção</td><td>só os custos variáveis</td></tr><tr><td>Custos fixos</td><td>entram no estoque</td><td>vão direto para o resultado do período</td></tr><tr><td>Fisco</td><td>aceito e obrigatório</td><td>não aceito</td></tr><tr><td>Para que serve</td><td>estoque, balanço, impostos</td><td>decidir: MC, ponto de equilíbrio, pedido especial</td></tr></table></div>
+ <h3>Por que o lucro muda</h3>
+ <p>Preço R$ 100, variável R$ 40 por unidade, fixos de produção R$ 20.000, despesas variáveis R$ 5 por unidade e despesas fixas R$ 8.000. Produziu 1.000 e vendeu 800.</p>
+ <p class="formula">Variável: 800 × (100 − 40 − 5) − 20.000 − 8.000 = 16.000<br>Absorção: fixo por unidade = 20.000 ÷ 1.000 = 20<br>800 × (100 − 60) − 800 × 5 − 8.000 = 20.000</p>
+ <div class="simple"><b>Em palavras simples:</b> na absorção, as 200 unidades que ficaram no estoque levam junto 200 × R$ 20 = R$ 4.000 de fixo. Esse valor fica guardado e não passa pelo resultado do mês. Se a produção for igual às vendas, os dois métodos dão o mesmo lucro.</div>
+ <div class="scroll"><table><tr><th>Método</th><th>O que faz</th></tr><tr><td>ABC</td><td>custeia as atividades e como cada produto as consome. Mais preciso, mais caro</td></tr><tr><td>RKW</td><td>custeio pleno: põe no produto os custos e também as despesas</td></tr><tr><td>UEP</td><td>Unidade de Esforço de Produção: unifica a produção numa unidade comum</td></tr><tr><td>Padrão</td><td>custo previsto, para comparar com o real e achar desvios</td></tr></table></div>
+ <div class="trap"><b>Pegadinha da prova:</b> “O método do custeio variável é aceito pelo fisco e busca a separação entre custos variáveis e fixos” é a <b>incorreta</b>. A segunda metade é verdade, a primeira não.</div>`,
+ ex:[["Por que a absorção mostra mais lucro quando sobra estoque?","Porque parte do custo fixo fica dentro do estoque. No variável, o fixo inteiro vai para o resultado do mês."],["Qual método serve para decidir?","O variável, porque mostra a margem de contribuição e o ponto de equilíbrio e ajuda a decidir o pedido especial."]]},
+{n:18,t:"Mark-up: lucro sobre o preço, IPI e vários percentuais",s:"Lucro no divisor, IPI é custo, fixos em %, o caso 2 do caderno",types:["G6","G6","G6"],
+ th:`<p class="formula">Preço = custo ÷ [1 − (impostos + comissão + frete + fixos em % + lucro)]</p>
+ <p>De cada real vendido, uma parte já tem destino. O que sobra paga o custo.</p>
+ <h3>Lucro sobre o custo × sobre o preço</h3>
+ <p>Custo do rodo R$ 5,47. Gastos sobre o preço 30,45%. Lucro desejado 20%.</p>
+ <div class="scroll"><table><tr><th>Como</th><th>Conta</th><th>Lucro que sobra</th></tr><tr><td>Errado: lucro sobre o custo</td><td>(5,47 × 1,20) ÷ 0,6955 = 9,44</td><td>R$ 1,10, só 11,6% do preço</td></tr><tr><td>Certo: lucro no divisor</td><td>5,47 ÷ (1 − 0,5045) = 5,47 ÷ 0,4955 = 11,04</td><td>R$ 2,21, os 20% do preço</td></tr></table></div>
+ <div class="simple"><b>Regra:</b> lucro em % do preço entra no divisor. Lucro em reais por unidade se soma ao custo, em cima.</div>
+ <h3>IPI é custo para o comércio</h3><p>500 peças por R$ 7.000 + IPI de 10%. O comércio não recupera o IPI: custo = 7.000 + 700 = R$ 7.700, ou R$ 15,40 por peça.</p>
+ <h3>Gastos fixos em %</h3><p class="formula">Fixos % = gastos fixos do mês ÷ faturamento do mês</p><p>12.000 ÷ 120.000 = 10%.</p>
+ <h3>Caso 2 do caderno</h3><p>MP R$ 310 + MO R$ 160 = R$ 470. Percentuais: 12% + 9,25% + 2,5% + 5% + 12% + 17% = 57,75%. Divisor 0,4225. Preço = 470 ÷ 0,4225 = R$ 1.112,43. No caderno ficou 1.112,42, cortando a terceira casa. Aqui os dois contam como certos.</p>
+ <div class="simple"><b>Frases do professor:</b> “Todas as despesas antes da margem bruta são variáveis.” E: “margem bruta − despesa operacional = lucro”.</div>`,
+ ex:[["Por que custo × 1,20 não dá 20% de lucro sobre o preço?","Porque os 20% foram calculados sobre o custo, e depois os gastos sobre o preço comem parte deles. Para sobrar 20% do preço, o lucro tem que estar no divisor."],["Por que o IPI entra no custo do comércio?","Porque o comércio não recupera o IPI. Imposto que não se recupera é custo."]]},
+{n:19,t:"Preço nos três regimes tributários",s:"Lucro Real, Lucro Presumido e Simples: o que se recupera e o que se paga",types:["G7","G7","G7a","G7c"],
+ th:`<p><b>Regra de ouro:</b> o que se recupera na compra sai do custo. O que se paga na venda entra no divisor.</p>
+ <div class="scroll"><table><tr><th></th><th>Lucro Real</th><th>Lucro Presumido</th><th>Simples</th></tr><tr><td>Recupera na compra</td><td>ICMS + PIS/COFINS 9,25%</td><td>só ICMS</td><td>nada</td></tr><tr><td>Paga na venda</td><td>ICMS + PIS/COFINS 9,25%</td><td>ICMS + PIS/COFINS 3,65%</td><td>guia única</td></tr><tr><td>PIS/COFINS</td><td>não cumulativo</td><td>cumulativo</td><td>dentro da guia</td></tr></table></div>
+ <h3>Seu João, resolvido</h3>
+ <p>Compra R$ 220,00, sem IPI. Gasto operacional 12%, comissão 3%, lucro 20%. ICMS 12% na entrada e 17% na saída. Simples a 12%.</p>
+ <div class="scroll"><table><tr><th>Regime</th><th>Custo líquido</th><th>Divisor</th><th>Preço</th></tr><tr><td>Lucro Real</td><td>220 − 26,40 − 20,35 = 173,25</td><td>1 − 61,25% = 0,3875</td><td>R$ 447,10</td></tr><tr><td>Lucro Presumido</td><td>220 − 26,40 = 193,60</td><td>1 − 55,65% = 0,4435</td><td>R$ 436,53</td></tr><tr><td>Simples</td><td>220,00</td><td>1 − 47% = 0,53</td><td>R$ 415,09</td></tr></table></div>
+ <h3>Alíquota efetiva do Simples</h3>
+ <p class="formula">Alíquota efetiva = (RBT12 × alíquota nominal − parcela a deduzir) ÷ RBT12</p>
+ <p>RBT12 é a receita bruta dos últimos 12 meses. Indústria, no Anexo II, com R$ 1.440.000: 4ª faixa, 11,2% e R$ 22.500. (1.440.000 × 11,2% − 22.500) ÷ 1.440.000 = 9,64%.</p>
+ <div class="trap"><b>Pegadinha:</b> no Simples o custo é o valor cheio da nota. No Presumido, o PIS/COFINS da compra não se recupera.</div>`,
+ ex:[["Por que no Lucro Real o custo líquido é menor?","Porque a empresa recupera o ICMS e os 9,25% de PIS/COFINS da compra. O que se recupera sai do custo."],["Como se acha a alíquota efetiva do Simples?","Multiplico a receita dos últimos 12 meses pela alíquota nominal da faixa, tiro a parcela a deduzir e divido pela mesma receita."]]},
+{n:20,t:"MC, DRE e pedido especial",s:"MC em %, a DRE do formato fiscal e quando aceitar um pedido abaixo do preço",types:["G8","G8","G8"],
+ th:`<p>O professor definiu: a margem de contribuição é o que cada produto deixa para <b>remunerar o sócio e bancar a estrutura</b>.</p>
+ <p class="formula">MC = preço − custos variáveis − despesas variáveis de venda<br>MC % = MC ÷ receita</p>
+ <div class="scroll"><table><tr><th>DRE do caderno</th><th>R$</th><th>%</th></tr><tr><td>Receita bruta</td><td>100.000</td><td>100%</td></tr><tr><td>(−) Tributos, frete, comissão</td><td>28.000</td><td>28%</td></tr><tr><td>(−) CPV, custo direto</td><td>50.000</td><td>50%</td></tr><tr><td><b>= Margem de contribuição</b></td><td><b>22.000</b></td><td><b>22%</b></td></tr></table></div>
+ <h3>DRE no formato fiscal, por absorção</h3>
+ <div class="scroll"><table><tr><th>Garrafa térmica</th><th>R$</th></tr><tr><td>Receita bruta</td><td>48.000</td></tr><tr><td>(−) Impostos</td><td>3.600</td></tr><tr><td>= Receita líquida</td><td>44.400</td></tr><tr><td>(−) CMV</td><td>22.400</td></tr><tr><td>= Lucro bruto</td><td>22.000</td></tr><tr><td>(−) Despesas operacionais</td><td>9.600</td></tr><tr><td><b>= Lucro operacional</b></td><td><b>12.400</b></td></tr></table></div>
+ <h3>Pedido especial</h3>
+ <p>Com capacidade ociosa e fixos que não mudam: <b>aceitar se a MC do pedido for positiva</b>, mesmo que o lucro por produto, com o fixo rateado, dê negativo. O fixo existe com ou sem o pedido.</p>
+ <div class="simple"><b>Caso do caderno:</b> um cliente compra 1.000 kg de A e 500 kg de B juntos. Por unidade, B tem MC de R$ 17,68, mas com fixos e despesas rateados daria R$ 3,63 de prejuízo. Resposta do professor: aceitar. O pedido inteiro fecha com lucro de R$ 9.633,75, 5,6%.</div>
+ <div class="trap"><b>Pegadinha:</b> “despesas variáveis são aquelas ligadas diretamente ao faturamento”: verdadeiro. Por isso entram na MC, junto com os custos variáveis.</div>`,
+ ex:[["Quando aceitar um pedido abaixo do preço normal?","Quando há capacidade ociosa, os fixos não mudam e a margem de contribuição do pedido é positiva."],["Qual a diferença entre lucro bruto e margem de contribuição?","O lucro bruto é a receita líquida menos o CMV, no formato fiscal, com o fixo dentro do custo. A MC tira só os variáveis, inclusive as despesas variáveis de venda."]]},
+{n:21,t:"Fator limitante",s:"Com horas limitadas, ganha quem dá mais MC por hora",types:["G9","G9"],
+ th:`<p class="formula">MC por hora = MC unitária ÷ horas por unidade<br>Horas a cortar = horas necessárias − horas disponíveis</p>
+ <p>Sem restrição, prioriza-se a maior MC por unidade. <b>Com restrição, a maior MC por unidade do fator limitante.</b></p>
+ <h3>Lucro Certo S/A, resolvido</h3><p>A empresa tem 80.000 horas.</p>
+ <div class="scroll"><table><tr><th>Produto</th><th>MC/un</th><th>Horas/un</th><th>MC/hora</th><th>Prioridade</th></tr><tr><td>A</td><td>850</td><td>11</td><td>77,27</td><td>3º</td></tr><tr><td>B</td><td>720</td><td>9,5</td><td>75,79</td><td>4º</td></tr><tr><td>C</td><td>740</td><td>6,5</td><td>113,85</td><td>2º</td></tr><tr><td>D</td><td>780</td><td>5</td><td>156,00</td><td>1º</td></tr></table></div>
+ <p>Por unidade, o melhor parece A, com R$ 850. Por hora, ganha D, com R$ 156. A produção precisa de 95.450 h e há 80.000: cortar 15.450 h, todas do B. A MC do período fica em R$ 8.015.560, contra R$ 7.698.410 cortando todos por igual: R$ 317.150 a mais com as mesmas horas.</p>
+ <div class="simple"><b>Mix ideal:</b> produza toda a demanda dos produtos de maior MC por hora e use as horas que sobram no último da fila.</div>
+ <div class="trap"><b>Pegadinha:</b> não responda “o de maior MC por unidade” quando o enunciado fala de horas, minutos ou capacidade limitada. Frase para a prova: “havendo fator limitante, prioriza-se o produto com maior MC por unidade do fator limitante”.</div>`,
+ ex:[["Por que não produzir primeiro o de maior MC unitária?","Porque ele pode gastar muitas horas por unidade. Com horas limitadas, o que importa é quanto cada hora rende."],["Como sei quantas horas cortar?","Somo demanda × horas por unidade de todos os produtos e tiro as horas disponíveis."]]},
+{n:22,t:"Ponto de equilíbrio em kg",s:"Contábil, econômico e financeiro com o exemplo da apostila",types:["G10","G10","G10"],
+ th:`<div class="scroll"><table><tr><th>PE</th><th>Fórmula</th></tr><tr><td>Contábil</td><td>fixos ÷ MC unitária. Lucro zero</td></tr><tr><td>Econômico</td><td>(fixos + lucro mínimo ou custo de oportunidade) ÷ MC unitária</td></tr><tr><td>Financeiro</td><td>(fixos − depreciação + dívidas a pagar) ÷ MC unitária</td></tr><tr><td>Em reais</td><td>quantidade × preço, ou fixos ÷ MC %</td></tr><tr><td>Margem de segurança</td><td>vendas atuais − vendas no PE</td></tr></table></div>
+ <h3>Exemplo da apostila</h3>
+ <p>Preço R$ 15 por kg, variável R$ 9: MC = R$ 6. Fixos R$ 138.000. Lucro mínimo R$ 70.000. Depreciação R$ 30.000 e dívida de R$ 25.000.</p>
+ <div class="scroll"><table><tr><th>PE</th><th>Conta</th><th>kg</th><th>R$</th></tr><tr><td>Contábil</td><td>138.000 ÷ 6</td><td>23.000</td><td>345.000</td></tr><tr><td>Econômico</td><td>208.000 ÷ 6</td><td>34.667</td><td>520.000</td></tr><tr><td>Financeiro</td><td>133.000 ÷ 6</td><td>22.167</td><td>332.500</td></tr></table></div>
+ <div class="simple">Em reais, 34.666,67 kg × 15 = 520.000. Arredondando o kg antes, 34.667 × 15 = 520.005. Aqui os dois caminhos contam como certos.</div>
+ <div class="trap"><b>Pegadinha:</b> no financeiro, a depreciação se <b>tira</b>, porque não sai do caixa. E a MC se calcula com todos os variáveis, inclusive as despesas variáveis de venda.</div>`,
+ ex:[["Por que a depreciação sai do PE financeiro?","Porque é um gasto que não sai do caixa. O financeiro olha só o dinheiro que entra e sai."],["O que o PE econômico acrescenta?","O lucro mínimo que os sócios querem, ou o que o dinheiro deles renderia aplicado."]]},
+{n:23,t:"Custo padrão e desvios",s:"UV, UF, UT e CT, variação de quantidade e de preço",types:["G11","G11","G11"],
+ th:`<p class="formula">UT = UV + UF<br>CT = UT × Q</p>
+ <p>No quadro: produto A, 10 peças, UV R$ 35,00, UF R$ 3,50, UT R$ 38,50, CT R$ 385,00. Depois o variável passou para R$ 40,00: UT R$ 43,50, CT R$ 435,00 e desvio de R$ 50,00 desfavorável.</p>
+ <p><b>Custo padrão</b> é o custo previsto. <b>Desvio = real − padrão.</b> Real maior que o padrão é <b>desfavorável</b>. Real menor é favorável.</p>
+ <p class="formula">Variação de quantidade = (quantidade real − quantidade padrão) × preço padrão<br>Variação de preço = (preço real − preço padrão) × quantidade real</p>
+ <div class="scroll"><table><tr><th>Variação</th><th>Quem responde</th><th>Por quê</th></tr><tr><td>Quantidade</td><td>Produção</td><td>usou mais material: desperdício, máquina desregulada</td></tr><tr><td>Preço</td><td>Compras</td><td>comprou mais caro que o previsto</td></tr></table></div>
+ <div class="simple"><b>Exemplo da apostila, a ração:</b> o material ficou R$ 0,0413 por kg desfavorável. R$ 0,0302 foi por quantidade, 73%, e R$ 0,0111 por preço. O problema maior era de consumo, não de compras.</div>
+ <div class="trap"><b>Pegadinha:</b> o UF não é fixo para sempre. O fixo total é dividido pelo que se produziu. Produzindo menos, cada unidade carrega mais fixo.</div>`,
+ ex:[["Por que a variação de preço usa a quantidade real?","Porque o preço mais caro foi pago sobre tudo o que se comprou e usou de verdade."],["Quem responde pela variação de quantidade?","A produção, porque ela decide quanto material gasta."]]},
+{n:24,t:"V ou F e marque a incorreta",s:"As pegadinhas que o professor usa",types:["VF"],
+ th:`<p>Na prova, a teoria costuma vir em V ou F e em “marque a incorreta”. Três cuidados:</p>
+ <ul><li><b>Leia a frase inteira.</b> A pegadinha mais comum tem uma metade verdadeira e outra falsa, como “o custeio variável é aceito pelo fisco e separa fixos e variáveis”.</li><li><b>Exemplo não é conceito.</b> Material de uso e consumo é um exemplo de custo variável indireto, não o mesmo conceito.</li><li><b>Palavras como “todas” pedem atenção, mas não são falsas automaticamente.</b> “Todas as despesas antes da margem bruta são variáveis” é frase do professor e é verdadeira.</li></ul>`,
+ ex:[["Como achar a incorreta rápido?","Leio cada frase procurando a metade errada: fisco, cumulativo, somar ou tirar, favorável ou desfavorável. Uma palavra trocada muda tudo."]]},
+{n:25,t:"Revisão intercalada geral",s:"As duas partes misturadas: conta e teoria",types:"mixall",
+ th:`<p>Aqui vêm misturadas as questões dos 24 níveis, da conta da prova e da teoria da apostila. Os tipos em que você mais errou aparecem com mais frequência.</p>`,
+ ex:[["Por que misturar as duas partes?","Porque a prova pode juntar a conta e a teoria. Treinando misturado, você aprende a reconhecer o que cada pergunta pede."]]});
+const CARDS2=[["Desembolso","A saída do dinheiro do caixa. Pode ser antes, durante ou depois do gasto."],["Perda","Gasto involuntário e anormal: incêndio, enchente, falência do cliente."],["Desperdício","Gasto que não agrega valor para o cliente, como o retrabalho."],["Compra de MP a prazo","Investimento: a MP está no estoque. Vira custo quando é consumida."],["Custo fiscal","Todos os custos de produção vão para o estoque e, na venda, para o CPV."],["Custo gerencial","Serve para decidir: preço, mix, pedido especial."],["VD · VI · FD · FI","VD está no produto. VI está na produção. FD está na produção, alocado. FI está no apoio."],["Material de uso e consumo, EPI","Custo variável indireto."],["Refeitório, enfermaria, câmeras","Custo fixo indireto: setores de apoio."],["Juros recebidos de clientes","Receita financeira, não receita com vendas."],["Royalties por unidade vendida","Despesa variável de venda."],["Levantamento de dados","Balancete e controles internos, 90 dias acumulados, cuidando a sazonalidade."],["Lei de Pareto","Cerca de 70% das vendas vêm de 30% dos produtos."],["Centros de custo","Produtivos e apoio: gastos identificados. Gerais: não identificados, por rateio."],["Rateio","Total a ratear ÷ total da base. Cada setor recebe a sua base × esse valor."],["Bases de rateio","Horas-homem, horas-máquina, área em m², número de empregados."],["Absorção × variável com estoque","Produção maior que vendas: a absorção mostra mais lucro, porque parte do fixo fica no estoque."],["ABC · RKW · UEP","ABC: atividades. RKW: custos e despesas no produto. UEP: unidade de esforço de produção."],["Lucro sobre o preço","Entra no divisor. Custo × 1,20 dá 20% sobre o custo, não sobre o preço."],["IPI no comércio","É custo, porque o comércio não recupera."],["Lucro Real","Recupera ICMS e PIS/COFINS de 9,25%. Paga ICMS e 9,25% na venda."],["Lucro Presumido","Recupera só o ICMS. PIS/COFINS de 3,65%, cumulativo, na venda."],["Simples Nacional","Não recupera nada. Guia única sobre a venda."],["Alíquota efetiva do Simples","(RBT12 × nominal − parcela a deduzir) ÷ RBT12."],["Pedido especial","Com capacidade ociosa e fixos iguais, aceitar se a MC do pedido for positiva."],["Lucro bruto","Receita líquida − CMV."],["PE em kg ou unidades","Fixos ÷ MC unitária."],["UT e CT","UT = UV + UF. CT = UT × Q."],["Variação de quantidade","(Qtd real − qtd padrão) × preço padrão. Responde a produção."],["Variação de preço","(Preço real − preço padrão) × qtd real. Responde o setor de compras."],["Desvio desfavorável","Custo real maior que o padrão."]];
+
+const LVBY=Object.fromEntries(LV.map(l=>[l.n,l]));
+const typeLevel={T1:1,T1c:1,T2:2,T3:3,T3b:3,T4:4,T4b:4,T5:5,T6:6,T7:7,T8:8,T9:9,T10:9,T11:11};
+
+const CARDS=[["Gasto","Tudo o que a empresa paga para ter um bem ou serviço."],["Custo","Gasto da fábrica, para produzir."],["Despesa","Gasto fora da fábrica, para vender e administrar."],["Investimento","Gasto que fica guardado até ser usado: estoque, máquina."],["Custo variável","Muda com a quantidade produzida. Ex.: matéria-prima."],["Custo fixo","Fica igual no mês. Ex.: salário, depreciação."],["Custo direto","Medido no produto ou na produção sem rateio."],["Custo indireto","Precisa de rateio. Na prova: energia, mão de obra indireta, outros."],["Custeio variável","O produto recebe só o variável; os fixos vão inteiros ao resultado."],["Custeio por absorção","O produto recebe todos os custos da fábrica; é o fiscal."],["Custo unitário da MP","Valor da nota ÷ quantidade."],["Custo variável do produto","Soma de quantidade da ficha × custo unitário de cada MP."],["Mark-up divisor","1 − (DVV% + fixos% + lucro%)."],["Mark-up multiplicador","1 ÷ divisor."],["Preço de venda","Custo variável ÷ divisor. Arredondar em 2 casas."],["Faturamento","Preço × quantidade, somado. Vale 6 pontos."],["DVVs na prova","Tributos, frete e comissão, sobre a receita."],["Margem sobre vendas","Receita − DVVs."],["Margem de contribuição","Margem sobre vendas − custo variável vendido. Vale 8 pontos."],["MC %","MC ÷ receita."],["Resultado da fábrica","MC − fixos diretos − fixos indiretos."],["Lucro líquido","Resultado da fábrica − despesas operacionais. Vale 10 pontos."],["Margem de lucro","Lucro líquido ÷ receita bruta."],["Receita líquida (leitura adotada)","Receita bruta − tributos."],["Ordem da DRE no quadro","RB, DVVs, margem s/ vendas, CV, MC, fixos diretos e indiretos, resultado da fábrica, despesas operacionais, LL."],["Pontuação da prova","Antes do faturamento 2; faturamento 6; MC 8; lucro líquido 10."],["PE contábil","Gastos fixos ÷ MC %."],["PE econômico","(Fixos + custo de oportunidade) ÷ MC %."],["PE financeiro","(Fixos − depreciação + parcelas de empréstimo) ÷ MC %."],["Margem de segurança","(Receita − PE) ÷ receita."],["Fator limitante","Produzir primeiro o de maior MC por hora (MC unitária ÷ horas)."],["Depreciação e energia na prova","Depreciação: custo fixo direto. Energia elétrica: custo fixo indireto."]];
+Object.assign(typeLevel,TL2);CARDS.push(...CARDS2);
+const BOXDUE=[0,0,10*60e3,60*60e3,8*3600e3,24*3600e3];
+
+// ---------------------------------------------------------------- estado
+const SK="missao-exame-custos-v1";
+let S;try{S=JSON.parse(localStorage.getItem(SK))||{};}catch(e){S={};}
+const hotData=window.claude?.hot?.data;if(hotData&&hotData.users)S=hotData;
+S.users=S.users||{};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S));}catch(e){}};
+try{window.claude?.hot?.snapshot?.(()=>S);}catch(e){}
+const U=()=>S.cur&&S.users[S.cur];
+function newUser(n){S.users[n]=S.users[n]||{lv:{},types:{},cards:{},errs:[],provas:[],ok:0,att:0};S.cur=n;save();}
+const lvS=n=>{const u=U();u.lv[n]=u.lv[n]||{streak:0,att:0,ok:0,done:false};return u.lv[n];};
+const tyS=t=>{const u=U();u.types[t]=u.types[t]||{att:0,ok:0};return u.types[t];};
+
+// ---------------------------------------------------------------- cabeçalho
+function clock(){const t=new Date("2026-11-30T19:00:00-03:00")-Date.now();const el=$("#clock");
+ if(t<=0){el.innerHTML=`<div><b>Hoje</b><span>boa prova</span></div>`;return;}
+ const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);
+ el.innerHTML=`<div><b>${d}</b><span>dias</span></div><div><b>${h}</b><span>horas</span></div><div><b>${m}</b><span>minutos</span></div>`;}
+function userbar(){const u=U(),el=$("#userbar");
+ if(!u){el.innerHTML="";return;}
+ const dom=LV.filter(l=>lvS(l.n).done).length;
+ el.innerHTML=`<span class="chip">Estudando: <b>${esc(S.cur)}</b></span><span class="chip">Níveis dominados: <b>${dom} de ${LV.length}</b></span><span class="chip">Acertos: <b>${u.ok} de ${u.att}</b></span><button class="btn ghost sm" id="trocar">Trocar de pessoa</button>`;
+ $("#trocar").onclick=()=>{S.cur=null;save();render();};}
+const NAV=[["trilha","Trilha"],["prova","Prova completa"],["simulado","Simulado geral"],["cartoes","Cartões"],["erros","Caderno de erros"],["metodo","O método"]];
+function nav(cur){$("#nav").innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${cur===h?"on":""}">${t}</a>`).join("");}
+
+// ---------------------------------------------------------------- telas
+function render(){clock();userbar();
+ const h=(location.hash||"#trilha").slice(1);
+ if(!U())return viewStart();
+ if(h.startsWith("nivel-")){nav("trilha");return viewLevel(+h.slice(6));}
+ nav(h);({trilha:viewTrail,prova:viewProva,simulado:viewSimulado,cartoes:viewCards,erros:viewErrs,metodo:viewMethod}[h]||viewTrail)();
+ window.scrollTo(0,0);}
+function viewStart(){nav("");
+ const nomes=Object.keys(S.users);
+ $("#view").innerHTML=`<div class="start"><h2>Quem vai estudar?</h2><p>O progresso fica salvo neste aparelho, separado por nome.</p>
+ <div class="row">${["Jesus","Antonella",...nomes.filter(n=>n!=="Jesus"&&n!=="Antonella")].map(n=>`<button class="btn red" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+ <form class="row" id="fn" style="margin-top:12px"><input id="nome" placeholder="Outro nome" autocomplete="off"><button class="btn">Começar</button></form></div>`;
+ document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{newUser(b.dataset.n);render();});
+ $("#fn").onsubmit=e=>{e.preventDefault();const n=$("#nome").value.trim();if(n){newUser(n.slice(0,30));render();}};}
+
+function viewTrail(){
+ const st=n=>{const s=lvS(n);return s.done?"done":s.att>0?"part":"";};
+ const flags={6:"6 pts",8:"8 pts",9:"10 pts"};
+ const stairs=LV.slice(0,10).map((l,i)=>`<button class="step ${st(l.n)}" data-l="${l.n}" aria-label="Nível ${l.n}: ${esc(l.t)}"><div class="blk" style="height:${18+i*8.6}%">${l.n}${flags[l.n]?`<span class="flag">${flags[l.n]}</span>`:""}</div><div class="nm">${esc(l.t.split(" ")[0]==="Mark-up"?"Mark-up":l.t.split(" e ")[0])}</div></button>`).join("");
+ const u=U();
+ const card=l=>{const s=lvS(l.n);return`<div class="card ${s.done?"tint":""}"><div class="row" style="justify-content:space-between"><span class="n">${l.n}</span><span class="mini">${s.done?"dominado":s.att?`${s.ok} de ${s.att} certas`:"não começado"}</span></div><h4>${esc(l.t)}</h4><p>${esc(l.s)}</p>${l.prova?`<div class="dots">Melhor nota: ${u.provas.length?Math.max(...u.provas.map(p=>p.nota)):"–"}</div>`:`<div class="dots">${[0,1,2].map(i=>`<i class="${(s.done||i<s.streak)?"on":""}"></i>`).join("")} sequência</div>`}<a class="btn sm" style="text-align:center;text-decoration:none;margin-top:auto" href="${l.prova?"#prova":"#nivel-"+l.n}">Abrir</a></div>`;};
+ const plano=[["Sábado","Parte 1, níveis 1 a 9. Em cada um: Entender, Ver resolvido, Completar e Praticar até 3 acertos seguidos sem dica. No fim, 1 prova completa."],["Domingo de manhã","Parte 2, níveis 13 a 18: conceitos, classificação, levantamento, rateio, métodos e mark-up. Abra os cartões vencidos."],["Domingo à tarde","Níveis 19 a 24: regimes, MC e pedido especial, fator limitante, equilíbrio, custo padrão e V ou F. Depois, 1 simulado geral."],["Domingo à noite","Caderno de erros. Níveis 11 e 25, as revisões intercaladas. 1 prova completa com cronômetro."],["Segunda até as 17h","1 simulado geral, 1 prova completa e os cartões vencidos. Depois, descanse. Leve calculadora com bateria."]];
+ $("#view").innerHTML=`<div class="simple" style="max-width:860px;margin:0 0 20px"><b>O que cai:</b> o professor confirmou que entra todo o conteúdo da apostila até o final do capítulo 3. A parte 1 treina a conta no formato da última prova. A parte 2 treina a teoria e os outros cálculos da apostila.</div>
+ <h2>A escada da nota</h2><p class="mini">Cada degrau é um passo da prova de cálculo. Os degraus 6, 8 e 9 são onde a prova dá 6, 8 e 10 pontos. Toque num degrau para abrir.</p>
+ <div class="stairs">${stairs}</div>
+ <div class="legend"><span><i></i>não começado</span><span><i style="background:var(--redt)"></i>em andamento</span><span><i style="background:var(--red)"></i>dominado: 3 acertos seguidos sem dica</span></div>
+ <h2 style="margin-top:30px">Parte 1 · A prova de cálculo</h2><p class="mini">Níveis 1 a 12, do fácil ao difícil, no formato da prova de 16/11.</p>
+ <div class="grid">${LV.filter(l=>l.n<=12).map(card).join("")}</div>
+ <h2 style="margin-top:30px">Parte 2 · O resto da apostila</h2><p class="mini">Níveis 13 a 25: conceitos, classificação, levantamento de dados, rateio, métodos, mark-up, regimes, pedido especial, fator limitante, equilíbrio e custo padrão. Na prova podem vir como conta, em V ou F ou em “marque a incorreta”.</p>
+ <div class="grid">${LV.filter(l=>l.n>12).map(card).join("")}</div>
+ <h2 style="margin-top:30px">Plano até segunda</h2><div class="plan">${plano.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div>
+ <h2 style="margin-top:30px">Diagnóstico rápido</h2><p>Oito perguntas, uma de cada passo da prova de cálculo. No final, a página diz por onde começar. Para a parte 2, use o simulado geral.</p><div class="row"><button class="btn red" id="diag">Fazer o diagnóstico</button><a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#simulado">Simulado geral</a></div><div id="diagbox" style="margin-top:14px"></div>`;
+ document.querySelectorAll(".step").forEach(b=>b.onclick=()=>{location.hash=+b.dataset.l===10?"prova":"nivel-"+b.dataset.l;});
+ $("#diag").onclick=()=>{const seq=["T2","T3","T4","T5","T6","T7","T8","T10"];const res=[];let i=0;
+  const next=()=>{if(i>=seq.length){const err=seq.filter((t,j)=>!res[j]);const box=$("#diagbox");
+    box.innerHTML=`<div class="q"><div class="big">${res.filter(Boolean).length} de 8</div>${err.length?`<p>Comece pelo nível ${typeLevel[err[0]]}: ${esc(LVBY[typeLevel[err[0]]].t)}. Errou em: ${err.map(t=>esc(TIPOS[t])).join(", ")}.</p><a class="btn red" style="text-decoration:none" href="#nivel-${typeLevel[err[0]]}">Ir para o nível ${typeLevel[err[0]]}</a>`:`<p>Tudo certo. Vá para a prova completa e para a parte 2.</p><a class="btn red" style="text-decoration:none" href="#prova">Fazer uma prova completa</a>`}</div>`;return;}
+   const t=seq[i];question($("#diagbox"),GEN[t](),{label:`Diagnóstico ${i+1} de 8 · ${TIPOS[t]}`,noHint:true,onDone:ok=>{res[i]=ok;i++;setTimeout(next,0);},nextLabel:i<7?"Próxima":"Ver resultado"});};
+  next();};}
+
+function viewLevel(n){const l=LVBY[n];if(!l)return viewTrail();if(l.prova){location.hash="prova";return;}
+ const mixL=typeof l.types==="string",allCh=!mixL&&l.types.every(t=>CHOICE.has(t));
+ const tabs=[["ent","Entender"],["res","Ver resolvido"],["com","Completar"],["pra","Praticar"],["exp","Explicar em voz alta"]].filter(t=>!(mixL&&(t[0]==="res"||t[0]==="com"))&&!(allCh&&t[0]==="com"));
+ const last=LV.length,prv=n===11?9:n-1,nxt=n+1;
+ $("#view").innerHTML=`<a href="#trilha" class="mini">← Trilha</a><h2 style="margin-top:8px">Nível ${n} · ${esc(l.t)}</h2><p class="mini">${n>12?"Parte 2 · ":""}${esc(l.s)}${l.passo?` · passo ${l.passo} da prova`:""}</p>
+ <div class="seg" id="seg">${tabs.map((t,i)=>`<button data-t="${t[0]}" class="${i===0?"on":""}">${t[1]}</button>`).join("")}</div><div id="lv"></div>
+ <div class="row" style="margin-top:24px;justify-content:space-between">${n>1?`<a href="#nivel-${prv}">← Nível ${prv}</a>`:"<span></span>"}${n<last?`<a href="${nxt===10?"#prova":"#nivel-"+nxt}">Nível ${nxt} →</a>`:""}</div>`;
+ const show=t=>{document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));const box=$("#lv");
+  if(t==="ent")box.innerHTML=`<div class="theory">${l.th}</div><button class="btn red" id="go">${mixL?"Começar a praticar":"Ver um exemplo resolvido"}</button>`,$("#go").onclick=()=>show(mixL?"pra":"res");
+  if(t==="res"){const g=genFor(l);box.innerHTML=`<div class="q"><div class="lbl">Exemplo resolvido · ${g.choices?"leia a pergunta, a resposta e o porquê":"leia cada passo e refaça na calculadora"}</div><div>${g.q}</div>${g.choices?`<p><b>Resposta:</b> ${esc(g.choices[g.ans])}</p>`:""}${stepsHTML(g.steps)}</div><div class="row" style="margin-top:12px"><button class="btn ghost" id="outro">Outro exemplo</button><button class="btn red" id="go">${allCh?"Agora pratique":"Agora complete um"}</button></div>`;$("#outro").onclick=()=>show("res");$("#go").onclick=()=>show(allCh?"pra":"com");}
+  if(t==="com")completar(box,l,()=>show("com"),()=>show("pra"));
+  if(t==="pra")practice(box,l);
+  if(t==="exp")box.innerHTML=`<p>Explique em voz alta, para o colega ou para você mesmo, <b>antes</b> de abrir a resposta. Se travar, volte ao Entender.</p>${l.ex.map(([q,a])=>`<details class="q" style="margin-bottom:10px"><summary><b>${esc(q)}</b></summary><p style="margin-top:10px">${esc(a)}</p></details>`).join("")}`;};
+ document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>show(b.dataset.t));show("ent");}
+
+function genFor(l){let ts=l.types;if(ts==="mix")ts=mixTypes();if(ts==="mixall")ts=mixAll();return GEN[pick(ts)]();}
+function mixAll(){const u=U(),w=[];Object.keys(TIPOS).forEach(t=>{const s=u.types[t]||{att:0,ok:0};const k=1+Math.min(4,(s.att-s.ok)*2)+(s.att<2?1:0);for(let i=0;i<k;i++)w.push(t);});return w;}
+function mixTypes(){const u=U(),all=["T1","T1c","T2","T3","T3b","T4","T4b","T5","T6","T7","T8","T9","T10","T11"];const w=[];all.forEach(t=>{const s=u.types[t]||{att:0,ok:0};const k=1+Math.min(4,(s.att-s.ok)*2)+(s.att<2?1:0);for(let i=0;i<k;i++)w.push(t);});return w;}
+function stepsHTML(st,fade=0){return`<ol class="steps">${st.map((s,i)=>{const hide=i>=st.length-fade&&s.v!=null;return`<li><div>${esc(s.t)}</div>${s.a||s.v!=null?`<div class="f">${esc(s.a)}${s.v!=null?` = ${hide?`<input data-v="${s.v}" data-d="${s.d}" inputmode="decimal" aria-label="resultado do passo ${i+1}">`:fmt(s.v,s.d)}`:""}</div>`:""}${s.k&&!hide?`<span class="kbd">${esc(s.k)}</span>`:""}</li>`;}).join("")}</ol>`;}
+function completar(box,l,again,next){let g=genFor(l),tr=0;while(g.choices&&tr++<15)g=genFor(l);
+ if(g.choices){box.innerHTML=`<p>Neste nível as perguntas são de escolher. Vá para Praticar.</p>`;return next();}
+ const fade=Math.min(2,g.steps.filter(s=>s.v!=null).length);
+ box.innerHTML=`<div class="q"><div class="lbl">Exemplo com lacunas · os primeiros passos estão feitos, complete os que faltam</div><div>${g.q}</div>${stepsHTML(g.steps,fade)}<div class="row" style="margin-top:10px"><button class="btn" id="chk">Conferir</button><button class="btn ghost" id="outro">Outro</button><button class="btn red" id="go">Ir para Praticar</button></div><div id="fb"></div></div>`;
+ $("#chk").onclick=()=>{let all=true;box.querySelectorAll("input[data-v]").forEach(i=>{const ok=Math.abs(parseNum(i.value)-(+i.dataset.v))<=(+i.dataset.d>=4?.0002:.015);i.style.borderColor=ok?"var(--green)":"var(--red)";if(!ok)all=false;});$("#fb").innerHTML=all?`<div class="fb ok">Certo. Agora tente sem ajuda em Praticar.</div>`:`<div class="fb bad">Algum passo não bateu. Refaça a conta do passo em vermelho na calculadora.</div>`;};
+ $("#outro").onclick=again;$("#go").onclick=next;}
+
+// ---------------------------------------------------------------- questão genérica
+function question(box,g,o){
+ let hints=0,answered=false;
+ box.innerHTML=`<div class="q"><div class="lbl">${esc(o.label||"")}</div><div>${g.q}</div>
+ ${g.choices?`<div class="opts">${g.choices.map((c,i)=>`<button data-i="${i}">${esc(c)}</button>`).join("")}</div>`:`<form class="ans"><input id="resp" inputmode="decimal" autocomplete="off" placeholder="${g.unit==="%"?"ex.: 16,28":g.unit==="R$"?"ex.: 2099,36":"sua resposta"}" aria-label="resposta"><span class="mini">${g.unit==="%"?"%":""}</span><button class="btn">Verificar</button>${o.noHint?"":`<button type="button" class="btn ghost" id="dica">Dica</button>`}</form>`}
+ <div id="hint"></div><div id="fb"></div></div>`;
+ const fin=ok=>{if(answered)return;answered=true;
+  const u=U(),ts=tyS(g.tipo);u.att++;ts.att++;if(ok){u.ok++;ts.ok++;}
+  if(!ok)u.errs.unshift({tipo:g.tipo,q:g.q.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,260),quando:Date.now(),res:false});
+  save();userbar();
+  $("#fb",box);const fb=box.querySelector("#fb");
+  fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?(hints?"Certo, com dica.":"Certo!"):`Não foi. A resposta é ${g.choices?esc(g.choices[g.ans]):(g.unit==="R$"?"R$ ":"")+fmt(g.ans,g.dec??(g.tol===0?0:2))+(g.unit==="%"?"%":"")}. Foi para o caderno de erros.`}</div>${stepsHTML(g.steps)}<div class="row" style="margin-top:12px"><button class="btn red" id="nx">${o.nextLabel||"Próxima variante"}</button></div>`;
+  fb.querySelector("#nx").onclick=()=>o.onDone&&o.onDone(ok,hints);
+  if(o.onResult)o.onResult(ok,hints);};
+ if(g.choices)box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(answered)return;const i=+b.dataset.i,ok=i===g.ans;b.classList.add(ok?"ok":"bad");if(!ok)box.querySelector(`.opts button[data-i="${g.ans}"]`).classList.add("ok");fin(ok);});
+ else{const f=box.querySelector("form");f.onsubmit=e=>{e.preventDefault();const x=parseNum(box.querySelector("#resp").value);if(isNaN(x))return;const near=v=>Math.abs(x-v)<=g.tol+1e-9||(g.unit==="%"&&Math.abs(x*100-v)<=g.tol+1e-9);fin(near(g.ans)||(g.alt||[]).some(near));};
+  const d=box.querySelector("#dica");if(d)d.onclick=()=>{if(hints>=g.steps.length)return;hints++;const s=g.steps[hints-1];box.querySelector("#hint").innerHTML+=`<div class="simple" style="margin-top:8px"><b>Dica ${hints}:</b> ${esc(s.t)}${s.a?` <span class="kbd">${esc(s.a)}${s.v!=null&&hints<g.steps.length?" = "+fmt(s.v,s.d):" = ?"}</span>`:""}</div>`;};
+  setTimeout(()=>{try{box.querySelector("#resp").focus({preventScroll:true});}catch(e){}},0);}
+}
+function practice(box,l){box.innerHTML=`<div class="dots" id="pdots" style="margin-bottom:10px"></div><div id="pq"></div>`;
+ const s=lvS(l.n);
+ const dots=()=>{box.querySelector("#pdots").innerHTML=`${[0,1,2].map(i=>`<i class="${(s.done||i<s.streak)?"on":""}"></i>`).join("")}<span>${s.done?"Nível dominado. Continue praticando ou siga para o próximo.":"3 acertos seguidos sem dica para dominar"}</span>`;};
+ dots();
+ const nx=()=>question(box.querySelector("#pq"),genFor(l),{label:`Variante nova · ${typeof l.types==="string"?"revisão intercalada":esc(l.t)}`,onResult:(ok,h)=>{s.att++;if(ok)s.ok++;s.streak=ok&&!h?s.streak+1:0;if(s.streak>=3&&!s.done){s.done=true;}save();dots();userbar();},onDone:nx});
+ nx();}
+
+// ---------------------------------------------------------------- prova completa
+let PV=null,timer=null;
+const FIELDS=[["Passo 1 · Custo unitário das MPs",[["mp1","MP1",p=>p.cu[0]],["mp2","MP2",p=>p.cu[1]],["mp3","MP3",p=>p.cu[2]]]],["Passo 2 · Custo variável",[["cvA","Produto A",p=>p.P.A.cv],["cvB","Produto B",p=>p.P.B.cv],["cvC","Produto C",p=>p.P.C.cv]]],["Passos 3 e 4 · Divisor e preços",[["div","Mark-up divisor",p=>p.div],["pA","Preço A",p=>p.P.A.p],["pB","Preço B",p=>p.P.B.p],["pC","Preço C",p=>p.P.C.p]]],["Passo 5 · Faturamento",[["recT","Receita bruta total",p=>p.T.rec]]],["Passos 6 e 7 · Margem de contribuição",[["mcA","MC do produto A",p=>p.P.A.mc],["mcB","MC do produto B",p=>p.P.B.mc],["mcC","MC do produto C",p=>p.P.C.mc]]],["Passo 8 · Lucro",[["fab","Resultado da fábrica",p=>p.T.fab],["desp","Despesas operacionais",p=>p.T.desp],["ll","Lucro líquido",p=>p.T.ll],["mg","Margem de lucro (%)",p=>p.T.mg]]]];
+function enunciado(p,desal){const f=(k,i)=>{const q=p.fic[i];return desal?`<table><tr><th>Ficha 0${i+1}</th><th>Unit</th><th>Quant</th><th>Total</th></tr><tr><td>Produto ${k}</td><td></td><td>${q[0]}</td><td></td></tr><tr><td>MP1</td><td></td><td>${q[1]}</td><td></td></tr><tr><td>MP2</td><td></td><td>${q[2]}</td><td></td></tr><tr><td>MP3</td><td></td><td></td><td></td></tr></table>`:`<table><tr><th>Ficha 0${i+1} · ${k}</th><th>Unit</th><th>Quant</th><th>Total</th></tr>${[0,1,2].map(j=>`<tr><td>MP${j+1}</td><td></td><td>${q[j]}</td><td></td></tr>`).join("")}</table>`;};
+ const dtx={rl:`${p.desp[1]}% sobre a receita líquida`,rb:`${p.desp[1]}% sobre a receita bruta`,valor:`R$ ${fmt(p.desp[1])} no período`}[p.desp[0]];
+ return`<div class="enun"><p><b>${esc(p.empresa)}</b>. Encontrar: 1) o custo variável de A, B e C; 2) a margem de contribuição de A, B e C; 3) a margem de lucro do período. Critério do custeio variável.</p>
+ <ol>${p.mp.map((m,i)=>`<li>MP${i+1}: nota fiscal de R$ ${fmt(m.valor)}, equivalente a ${fi(m.qty)} ${m.un}.</li>`).join("")}</ol><p class="mini">Os custos estão líquidos, já descontados os tributos.</p>
+ <div class="fichas">${PROD.map(f).join("")}</div>
+ <p><b>Custos fixos diretos:</b> mão de obra com encargos R$ ${fmt(p.fdir[0])}; manutenções R$ ${fmt(p.fdir[1])}; depreciação R$ ${fmt(p.fdir[2])}.<br><b>Custos fixos indiretos:</b> energia elétrica R$ ${fmt(p.find[0])}; mão de obra com encargos R$ ${fmt(p.find[1])}; outros custos R$ ${fmt(p.find[2])}.<br><b>Despesas variáveis de venda:</b> carga tributária de ${p.trib}% sobre as vendas.<br><b>Despesas operacionais:</b> ${dtx}.</p>
+ <ul><li>Frete sobre vendas de ${p.fre}% sobre a receita.</li><li>Comissão sobre vendas de ${p.com}%.</li><li>Quantidade vendida: ${p.qtd[0]} unidades de A, ${p.qtd[1]} de B e ${p.qtd[2]} de C. Não sobrou estoque.</li><li>Percentuais para a formação de preços: ${p.dvv}% (DVV), ${p.gf}% (gastos fixos) e ${p.ml}% de margem de lucro.</li></ul></div>`;}
+function viewProva(){clearInterval(timer);
+ const u=U(),desal=!!S.desal;
+ if(!PV)PV=genProva();
+ $("#view").innerHTML=`<h2>Prova completa</h2><p class="mini">Resolva no papel com a calculadora e digite os resultados. Erros de 1 ou 2 centavos por arredondamento contam como certos.</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn red" id="nova">Nova prova</button><label class="row mini"><input type="checkbox" id="desal" ${desal?"checked":""}> fichas no formato desalinhado da prova de 16/11</label><span class="chip" id="tempo">00:00</span>${u.provas.length?`<span class="chip">Provas feitas: <b>${u.provas.length}</b> · melhor nota <b>${Math.max(...u.provas.map(p=>p.nota))}</b></span>`:""}</div>
+ <div class="prova"><div>${enunciado(PV,desal)}</div><form class="form" id="pf">${FIELDS.map(([h,fs])=>`<div class="fset"><h4>${h}</h4>${fs.map(([id,lab])=>`<div class="fld"><label for="f_${id}">${lab}</label><input id="f_${id}" inputmode="decimal" autocomplete="off"><span class="m" id="m_${id}"></span></div>`).join("")}</div>`).join("")}<div class="row" style="margin-top:12px"><button class="btn">Corrigir</button></div><div id="nota" style="margin-top:12px"></div></form></div><div id="sol"></div>`;
+ const t0=PV.t0;const tick=()=>{const s=Math.floor((Date.now()-t0)/1000);const el=$("#tempo");if(el)el.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;};tick();timer=setInterval(tick,1000);
+ $("#nova").onclick=()=>{PV=genProva();viewProva();};
+ $("#desal").onchange=e=>{S.desal=e.target.checked;save();viewProva();};
+ $("#pf").onsubmit=e=>{e.preventDefault();clearInterval(timer);const okf={};
+  FIELDS.forEach(([h,fs])=>fs.forEach(([id,lab,fn])=>{const v=fn(PV),x=parseNum($("#f_"+id).value);const tol=id==="div"?.0005:id==="mg"?.02:.025;let ok=Math.abs(x-v)<=tol;if(!ok&&id==="mg")ok=Math.abs(x*100-v)<=tol;okf[id]=ok;const m=$("#m_"+id);m.textContent=ok?"✓":"✗";m.className="m "+(ok?"ok":"bad");}));
+  const g=ids=>ids.every(i=>okf[i]);
+  const ate6=g(["mp1","mp2","mp3","cvA","cvB","cvC","div","pA","pB","pC","recT"]),ate8=ate6&&g(["mcA","mcB","mcC"]),ate10=ate8&&g(["fab","desp","ll","mg"]);
+  const nota=ate10?10:ate8?8:ate6?6:Object.values(okf).some(Boolean)?2:0;
+  const mins=Math.round((Date.now()-t0)/60000);
+  if(!PV.feita){PV.feita=true;u.provas.push({nota,min:mins,quando:Date.now()});if(nota===10)lvS(10).done=true;lvS(10).att++;
+   FIELDS.forEach(([h,fs])=>fs.forEach(([id])=>{if(!okf[id]){u.errs.unshift({tipo:"PROVA",q:`Prova completa: ${h.split(" · ")[1]} (${id})`,quando:Date.now(),res:false});}}));save();userbar();}
+  $("#nota").innerHTML=`<div class="nota">${nota}</div><p>${nota===10?"Prova inteira certa.":nota===8?"Certo até a margem de contribuição. Revise o passo 8.":nota===6?"Certo até o faturamento. Revise os passos 6 a 8.":"O erro está antes do faturamento. Os campos com ✗ mostram onde."} Tempo: ${mins} min.</p>`;
+  $("#sol").innerHTML=solucao(PV);};}
+function solucao(p){const P=p.P,T=p.T;const L=(lab,f,b)=>`<tr${b?' style="font-weight:700"':""}><td>${lab}</td>${PROD.map(k=>`<td class="n">${fmt(P[k][f])}</td>`).join("")}<td class="n">${fmt(T[f])}</td></tr>`;const Lt=(lab,v,b)=>`<tr${b?' style="font-weight:700"':""}><td>${lab}</td><td></td><td></td><td></td><td class="n">${fmt(v)}</td></tr>`;
+ const db={rl:`receita líquida = ${fmt(T.rec)} − ${fmt(T.t)} = ${fmt(T.rec-T.t)}; × ${p.desp[1]}% = ${fmt(T.desp)}`,rb:`${fmt(T.rec)} × ${p.desp[1]}% = ${fmt(T.desp)}`,valor:`valor fixo de R$ ${fmt(T.desp)}`}[p.desp[0]];
+ return`<h3 style="margin-top:26px">Gabarito passo a passo</h3><div class="q" style="max-width:none">
+ <p><b>1.</b> ${p.mp.map((m,i)=>`MP${i+1}: ${fmt(m.valor)} ÷ ${fi(m.qty)} = <b>${fmt(m.c)}</b>`).join(" · ")}</p>
+ <p><b>2.</b> ${PROD.map((k,i)=>`${k}: ${p.fic[i].map((q,j)=>`${q} × ${fmt(p.cu[j])}`).join(" + ")} = <b>${fmt(P[k].cv)}</b>`).join("<br>")}</p>
+ <p><b>3.</b> Divisor = 1 − (${p.dvv}% + ${p.gf}% + ${p.ml}%) = <b>${fmt(p.div)}</b></p>
+ <p><b>4.</b> ${PROD.map(k=>`${k}: ${fmt(P[k].cv)} ÷ ${fmt(p.div)} = <b>${fmt(P[k].p)}</b>`).join(" · ")}</p>
+ <p><b>5.</b> ${PROD.map(k=>`${k}: ${fmt(P[k].p)} × ${P[k].n} = ${fmt(P[k].rec)}`).join(" · ")} · total <b>${fmt(T.rec)}</b></p>
+ <p><b>8.</b> Despesas operacionais: ${db}. Margem de lucro = ${fmt(T.ll)} ÷ ${fmt(T.rec)} = <b>${fmt(T.mg)}%</b></p>
+ <div class="scroll"><table class="tbl"><tr><th>DRE pelo custeio variável</th><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">Total</th></tr>${L("Receita bruta","rec",1)}${L("(−) Tributos","t")}${L("(−) Frete","f")}${L("(−) Comissão","c")}${L("= Margem sobre vendas","ms",1)}${L("(−) Custo variável","cvt")}${L("= Margem de contribuição","mc",1)}${Lt("(−) Custos fixos diretos",T.fd)}${Lt("(−) Custos fixos indiretos",T.fi)}${Lt("= Resultado da fábrica",T.fab,1)}${Lt("(−) Despesas operacionais",T.desp)}${Lt("= Lucro líquido",T.ll,1)}</table></div></div>`;}
+
+// ---------------------------------------------------------------- simulado geral
+function viewSimulado(){const u=U();u.sims=u.sims||[];
+ const lvls=LV.filter(l=>l.n>=13&&l.n<=24);
+ $("#view").innerHTML=`<h2>Simulado geral</h2><p class="mini">Quinze questões misturadas, como a prova pode vir: doze da parte 2, uma de cada nível do 13 ao 24, e três contas da prova de cálculo. Sem dicas. No final, a nota de 0 a 10 e os níveis para revisar.</p>
+ <div class="row"><button class="btn red" id="ss">Começar um simulado</button>${u.sims.length?`<span class="chip">Simulados feitos: <b>${u.sims.length}</b> · melhor nota <b>${fmt(Math.max(...u.sims.map(s=>s.nota)),1)}</b></span>`:""}</div><div id="sbox" style="margin-top:14px"></div>`;
+ $("#ss").onclick=()=>{const seq=shuf([...lvls.map(l=>({n:l.n,t:pick(l.types)})),{n:5,t:"T5"},{n:8,t:"T8"},{n:9,t:"T10"}]);const res=[];let i=0;
+  const nx=()=>{const box=$("#sbox");if(!box)return;
+   if(i>=seq.length){const ac=res.filter(Boolean).length,nota=Math.round(ac/seq.length*100)/10;u.sims.push({nota,quando:Date.now()});save();
+    const err=[...new Set(seq.filter((s,j)=>!res[j]).map(s=>s.n))].sort((a,b)=>a-b);
+    box.innerHTML=`<div class="q"><div class="nota">${fmt(nota,1)}</div><p>${ac} de ${seq.length} certas.</p>${err.length?`<p>Revise estes níveis:</p><div class="row">${err.map(n=>`<a class="btn ghost sm" style="text-decoration:none;display:inline-flex;align-items:center" href="#nivel-${n}">${n} · ${esc(LVBY[n].t)}</a>`).join("")}</div>`:`<p>Tudo certo.</p>`}<div class="row" style="margin-top:12px"><button class="btn red" id="ss2">Outro simulado</button></div></div>`;
+    $("#ss2").onclick=()=>$("#ss").click();return;}
+   const s=seq[i];question(box,GEN[s.t](),{label:`Questão ${i+1} de ${seq.length} · ${TIPOS[s.t]}`,noHint:true,onDone:ok=>{res[i]=ok;i++;setTimeout(nx,0);},nextLabel:i<seq.length-1?"Próxima":"Ver a nota"});};
+  nx();};}
+
+// ---------------------------------------------------------------- cartões
+function viewCards(){const u=U(),now=Date.now();
+ CARDS.forEach((c,i)=>{u.cards[i]=u.cards[i]||{box:1,due:0};});
+ const due=CARDS.map((c,i)=>i).filter(i=>u.cards[i].box<5&&u.cards[i].due<=now);
+ const cnt=[1,2,3,4,5].map(b=>CARDS.filter((c,i)=>u.cards[i].box===b).length);
+ const names=["Caixa 1 · agora","Caixa 2 · 10 min","Caixa 3 · 1 hora","Caixa 4 · 8 horas","Dominados"];
+ $("#view").innerHTML=`<h2>Cartões de revisão</h2><p class="mini">Leia a frente, responda de cabeça e só então vire. Acertou, o cartão sobe de caixa e volta mais tarde. Errou, volta para a caixa 1.</p>
+ <div class="boxes">${cnt.map((c,i)=>`<div><b>${c}</b>${names[i]}</div>`).join("")}</div><div id="fc"></div>`;
+ const box=$("#fc");
+ if(!due.length){const nxt=Math.min(...CARDS.map((c,i)=>u.cards[i].box<5?u.cards[i].due:Infinity));box.innerHTML=`<div class="flash">Nenhum cartão para agora.<small>${nxt<Infinity?`O próximo volta em ${Math.max(1,Math.round((nxt-now)/60000))} min.`:"Todos dominados."}</small></div><div class="row" style="justify-content:center"><button class="btn ghost" id="rz">Recomeçar todos os cartões</button></div>`;$("#rz").onclick=()=>{u.cards={};save();viewCards();};return;}
+ const i=pick(due),c=CARDS[i];
+ box.innerHTML=`<div class="flash" id="face">${esc(c[0])}<small>${due.length} para revisar agora</small></div><div class="row" style="justify-content:center"><button class="btn red" id="vira">Virar</button></div>`;
+ $("#vira").onclick=()=>{$("#face").innerHTML=`${esc(c[1])}<small>${esc(c[0])}</small>`;$("#vira").parentElement.innerHTML=`<button class="btn ghost" id="er">Errei</button><button class="btn" id="ac">Acertei</button>`;
+  $("#er").onclick=()=>{u.cards[i]={box:1,due:Date.now()};save();viewCards();};
+  $("#ac").onclick=()=>{const b=Math.min(5,u.cards[i].box+1);u.cards[i]={box:b,due:Date.now()+BOXDUE[b]};save();viewCards();};};}
+
+// ---------------------------------------------------------------- caderno de erros
+function viewErrs(){const u=U();const abertos=u.errs.filter(e=>!e.res);
+ const por={};abertos.forEach(e=>{por[e.tipo]=(por[e.tipo]||0)+1;});
+ const tipos=Object.keys(por).sort((a,b)=>por[b]-por[a]);
+ $("#view").innerHTML=`<h2>Caderno de erros</h2><p class="mini">Cada erro fica aqui. O treino gera variantes novas do mesmo tipo de conta, com outros números. Acertando 2 seguidas sem dica, os erros daquele tipo saem do caderno.</p>
+ ${tipos.length?`<div class="stats">${tipos.map(t=>`<div><span>${t==="PROVA"?"Prova completa":esc(TIPOS[t])}</span><b class="big" style="display:block;color:var(--red)">${por[t]}</b></div>`).join("")}</div><button class="btn red" id="tr">Treinar meus erros</button><div id="tbox" style="margin-top:14px"></div><h3>Últimos erros</h3>${abertos.slice(0,25).map(e=>`<div class="err"><b>${e.tipo==="PROVA"?"Prova completa":esc(TIPOS[e.tipo])}</b> · ${new Date(e.quando).toLocaleString("pt-BR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}<br><span class="mini">${esc(e.q)}</span></div>`).join("")}`:`<div class="flash">Caderno vazio.<small>Os erros da prática e das provas aparecem aqui.</small></div>`}`;
+ const tr=$("#tr");if(!tr)return;
+ tr.onclick=()=>{const seq=tipos.map(t=>t==="PROVA"?pick(["T5","T6","T8","T9","T10"]):t);const runs={};let i=0;
+  const nx=()=>{const t=seq[i%seq.length];i++;question($("#tbox"),GEN[t](),{label:`Treino do erro · ${TIPOS[t]}`,onResult:(ok,h)=>{runs[t]=ok&&!h?(runs[t]||0)+1:0;if(runs[t]>=2){u.errs.forEach(e=>{if(e.tipo===t||(e.tipo==="PROVA"&&["T5","T6","T8","T9","T10"].includes(t)))e.res=true;});save();}},onDone:nx});};nx();};}
+
+// ---------------------------------------------------------------- método
+function viewMethod(){const T=[
+ ["精讲多练","Explicar pouco, praticar muito","Expressão usada nas escolas chinesas. Cada nível tem uma explicação curta e depois muitas variantes para praticar.",""],
+ ["变式教学","Variação, uma coisa de cada vez","Ensino com variação, de Gu Lingyuan, em Xangai. As variantes mudam uma condição por vez (os números, a base das despesas, o formato da ficha) para você ver o que muda e o que fica igual. No distrito de Qingpu, a taxa de aprovação para o ensino médio subiu de 16% em 1979 para 85% em 1986, e o método se espalhou pela China.","https://discovery-pp.ucl.ac.uk/10115437/1/Laurie_Jacques_Variation_BCME9.pdf"],
+ ["Exemplo → lacuna → sozinho","Exemplos resolvidos e esmaecidos","Para quem está começando, estudar um exemplo resolvido ensina mais do que tentar sozinho. Depois os passos vão sendo retirados até você resolver tudo (Renkl e Atkinson). Por isso cada nível tem Ver resolvido, Completar e Praticar.","https://en.wikipedia.org/wiki/Worked-example_effect"],
+ ["Prática de recuperação","Tirar da memória, não reler","Responder perguntas fixa mais do que reler (Roediger e Karpicke, 2006). Mesmo errar ajuda, desde que você veja a resposta certa logo depois. Os cartões e a prática fazem isso.","https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/retrievalpractice/"],
+ ["Prática intercalada","Misturar os tipos de questão","Num estudo com 140 alunos, quem praticou matemática misturada tirou 72% num teste duas semanas depois; quem praticou em blocos tirou 38% (Rohrer e colegas, 2014). A revisão intercalada do nível 12 usa isso.","https://link.springer.com/article/10.3758/s13423-014-0588-3"],
+ ["错题本","Caderno de erros","Prática comum entre estudantes chineses: anotar cada erro e refazê-lo. Aqui o caderno se monta sozinho e o treino gera contas novas do mesmo tipo, com resposta imediata.",""],
+ ["Domínio antes de avançar","Três seguidas sem dica","Como no método Kumon e no ensino para o domínio: só se considera um passo aprendido quando você acerta três vezes seguidas sem ajuda.",""],
+ ["Explicar em voz alta","Autoexplicação","Explicar o porquê de cada passo ajuda a passar do exemplo para o problema sozinho. Façam em dupla: um explica, o outro confere.","https://en.wikipedia.org/wiki/Worked-example_effect"],
+ ["Repetição espaçada","Caixas de Leitner, comprimidas","Rever pouco e várias vezes, com intervalos crescentes, segura a memória. Os cartões voltam em 10 minutos, 1 hora e 8 horas, para caber até segunda.","https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-spaced-and-interleaved-mathematics-practice-rohrer-hartwig.pdf"]];
+ $("#view").innerHTML=`<h2>Por que a página funciona assim</h2><p>Juntamos métodos da China e da pesquisa em aprendizagem que têm boa evidência para aprender rápido e lembrar na hora da prova.</p><div class="tech">${T.map(([zh,t,d,u])=>`<div class="card"><span class="zh">${zh}</span><h4>${t}</h4><p>${d}</p>${u?`<a href="${u}" target="_blank" rel="noopener">Fonte</a>`:""}</div>`).join("")}</div>
+ <h3>Como usar em dupla</h3><p>Um resolve a variante no papel e o outro confere na tela. Depois troquem. Quem errar explica em voz alta onde errou.</p>
+ <p class="mini">Resetar o progresso deste nome: <button class="btn ghost sm" id="rst">Apagar o progresso de ${esc(S.cur)}</button> <span id="rstc"></span></p>`;
+ $("#rst").onclick=()=>{const c=$("#rstc");if(c.dataset.k){delete S.users[S.cur];S.cur=null;save();render();}else{c.dataset.k=1;c.innerHTML=` <b>Toque de novo para confirmar.</b>`;}};}
+
+window.addEventListener("hashchange",render);
+setInterval(clock,30000);
+render();
+}
+</script>
+
+</body></html>
